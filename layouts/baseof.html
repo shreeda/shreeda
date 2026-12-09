@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body class="{{ .Kind }}">
+  {{- block "main" . }}{{ end }}
+  {{- if not .IsHome }}
+  {{ partial "instant-page.html" . }}
+  {{- end }}
+</body>
+</html>

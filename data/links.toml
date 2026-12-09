@@ -1,0 +1,27 @@
+# "On The Internet" table on the homepage.
+# `url` starting with http is an external link; otherwise it's a file in static/.
+# Rows without a url are shown in bold, not linked.
+
+[[links]]
+label = "Twitter"
+text = "@freeshreeda"
+url = "https://twitter.com/freeshreeda"
+
+[[links]]
+label = "Farcaster"
+text = "@shreeda"
+url = "https://www.discove.xyz/@shreeda"
+
+[[links]]
+label = "LinkedIn"
+text = "@shreeda-segan"
+url = "https://www.linkedin.com/in/shreeda-segan/"
+
+[[links]]
+label = "Jobs"
+text = "Resume"
+url = "resume/resume.pdf"
+
+[[links]]
+label = "Email"
+text = "shreedashreeda [at] gmail [dot] com"

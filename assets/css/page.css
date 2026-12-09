@@ -254,3 +254,16 @@
        }
 
     }
+/* Notes index (list.html) */
+body.section {
+  font-family: Windsor;
+}
+
+.note {
+  margin: 1rem 0rem;
+  font-family: Windsor;
+}
+
+h1.list {
+  margin-top: 5rem;
+}

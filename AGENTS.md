@@ -24,7 +24,7 @@ If a PR lands on upstream by mistake, close it right away with a short apology a
 - **`HUGO_VERSION` in `netlify.toml` is the one place the Hugo version is set.** CI reads it from there. To upgrade Hugo, change that line, run `hugo --panicOnWarning` locally with the new version, and fix any deprecation warnings.
 - Netlify reports nothing back to GitHub. To confirm a deploy went live, fetch https://shreedasegan.com/ and check `<meta name="generator">` (it shows the Hugo version) or the content you changed. It usually updates within a minute of merging.
 - `.github/workflows/check.yaml` runs on every PR and on `main`. It builds with the Netlify Hugo version and `--panicOnWarning`, then checks every internal link and asset with lychee. Make sure it passes before merging.
-- In templates, write local URLs as `{{ "photos/x.jpg" | relURL }}`, with no leading slash. In `static/css/*.css`, use relative paths like `url('../fonts/x.woff2')`. Hard-coded root paths broke the site whenever it was served from a subpath.
+- In templates, write local URLs as `{{ "photos/x.jpg" | relURL }}`, with no leading slash. In `assets/css/*.css`, use relative paths like `url('../fonts/x.woff2')`. Hard-coded root paths broke the site whenever it was served from a subpath.
 - GitHub retires old action versions. If the check fails during "Set up job" with a deprecation error, bump the actions to their current major versions after reading their release notes.
 
 ## Building locally
@@ -32,6 +32,15 @@ If a PR lands on upstream by mistake, close it right away with a short apology a
 - `hugo server` for development. For a one-off build, run `hugo --destination /tmp/site`.
 - `public/` is build output and is gitignored. Assets the site needs must live in `static/` or `assets/`.
 - Python's `http.server` drops image requests now and then when Chrome loads many at once. To serve a build for screenshots, use `npx http-server`.
+
+## Templates and styles
+
+- Layouts use Hugo's current structure: `layouts/baseof.html`, `home.html`, `single.html`, `list.html` and `layouts/_partials/`. There is no `_default/` folder.
+- `<head>` lives only in `layouts/_partials/head.html`. Page titles, descriptions and link-preview URLs come from there. `site.Params.canonicalURL` in `hugo.toml` makes `og:url` and `og:image` absolute.
+- The homepage and inner pages have **separate stylesheets**, `assets/css/home.css` and `assets/css/page.css`. They share selectors like `h1` and `main` with different rules, so don't merge them without scoping. Both are minified and fingerprinted. That's what makes the year-long `Cache-Control` on `/css/*` in `netlify.toml` safe. Never mark a path immutable unless its filenames are fingerprinted.
+- Keep editable content in `data/*.toml` or front matter, not in HTML.
+- `taxonomy.html` and `term.html` are intentionally empty so Hugo skips tag pages. The tags only drive the homepage topics table.
+- Before merging a layout or CSS change, compare full-page screenshots of the home page and notes pages before and after, at desktop and mobile widths. A stray `<style>` tag left in a `.css` file once silently dropped the whole `body` rule.
 
 ## Hugo gotchas
 

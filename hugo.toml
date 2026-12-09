@@ -1,13 +1,12 @@
-baseurl = "/"
+baseURL = "/"
 locale = "en-US"
-title = "Shreeda"
-pluralizelisttitles = false
+title = "Shreeda Segan"
 
 [params]
-relativeURLs = true
-contentdir = "content"
-mobileFriendly = true
-
+  description = "Writer, powerlifter"
+  # Used for absolute URLs in link previews (og:url, og:image, canonical).
+  canonicalURL = "https://shreedasegan.com"
+  shareImage = "photos/shreeda.jpg"
 
 [markup]
   defaultMarkdownHandler = 'goldmark'

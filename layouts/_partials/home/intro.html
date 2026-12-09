@@ -1,0 +1,44 @@
+    <div id=left>
+      <h1> SHREEDA SEGAN </h1>
+      <div class=left-column>
+
+         <figure> 
+        <img src="{{ "photos/shreeda.jpg" | relURL }}" alt="A picture of me.">
+        <figcaption> Born in Delhi; currently in Austin. </figcaption>
+        </figure>
+
+
+        <h2> Writer </h2>
+        <big><a href="https://meridian.mercury.com/"> Meridian</a>, a magazine by Mercury</big>
+
+         <p>  Most of the tech founders I meet say their first experiences online involved writing code; mine involved writing blogs. I’ve been writing online since I was 8 years old.</p>
+
+        <ol>
+          {{ range hugo.Data.writing.writing }}
+          <li> <a href="{{ .url }}">{{ .name }}</a> </li> 
+          {{ end }}   
+        </ol>
+
+        <h2> Reader </h2>
+        <big><a href="https://yakcollective.org"> Yak Collective</a>, a proto-DAO</big>
+
+        <p> Regular attendee & occasional benevolent dictator for the weekly Governance Studies reading group. Fridays at 11am CT on Discord. </p>
+
+        <div class=quote> The Yak Collective is an online space for collaborative tinkering. Here you can find an eclectic group of people working together on technology, research, writing, and art projects, and occasionally trying to make money together as well. </div>
+
+        <h2> On The Internet </h2>
+        <table>
+          {{- range $link := hugo.Data.links.links }}
+          <tr>
+            <td> {{ $link.label }}:
+              {{- with $link.url }} <a href="{{ if hasPrefix . "http" }}{{ . }}{{ else }}{{ . | relURL }}{{ end }}"> {{ $link.text }} </a>
+              {{- else }} <b> {{ $link.text }} </b>{{ end }} </td>
+          </tr>
+          {{- end }}
+        </table>
+
+         <div class=rounded> <a href="https://twitter.com/visakanv/status/1614657773844987909"><i>choosing the right people and the right contexts is ~80%+ of the outcome</a></i></div>
+
+
+      </div>
+    </div>
