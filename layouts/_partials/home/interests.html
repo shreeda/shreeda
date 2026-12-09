@@ -65,9 +65,11 @@
 
         <p> Click to scroll through some of my favorite pieces below. </p>
 
-        <figure> {{ partial "image.html" (dict "path" "pottery/pottery1.jpg" "alt" "Example of my pottery" "widths" (slice 660) "id" "pottery" "lazy" true) }}
-          <figcaption id="pottery-caption"> A small cup I made. </figcaption>
+        {{- with index (partial "pottery/pieces.html" .) 0 }}
+        <figure> {{ partial "image.html" (dict "path" .path "alt" .alt "widths" (slice 660) "id" "pottery" "lazy" true) }}
+          <figcaption id="pottery-caption"> {{ .caption }} </figcaption>
         </figure>
+        {{- end }}
 
         <br><br>
 
