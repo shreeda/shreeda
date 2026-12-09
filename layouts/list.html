@@ -1,0 +1,22 @@
+{{ define "main" }}
+
+<h1 class=list> {{ .Title }} </h1>
+
+<p> {{ .Content }} </p>
+<br>
+<br>
+
+    {{ range .Pages }}
+
+<div class=note> 
+    <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
+</div>
+
+    {{ end }}
+<br>
+<br>
+<br>
+<br>
+Go back <a href="{{ "" | relURL }}"> home. </a>
+
+{{ end }}

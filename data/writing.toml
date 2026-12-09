@@ -1,15 +1,30 @@
-[[writing]]
+# Published articles, listed under "Writer" on the homepage.
+# Add `featured = N` (with image, image_alt and summary) to also show an entry
+# as an image card below the bookshelf. N sets the card order. Images go in static/photos/.
 
+[[writing]]
 url = "https://meridian.mercury.com/dwarkesh-patel"
 name = "The future belongs to those who prepare like Dwarkesh Patel"
+featured = 1
+image = "dwarkesh.png"
+image_alt = "Image for: Dwarkesh Patel"
+summary = "How the rising star of podcasting eschews the breadth v. depth dilemma and is quickly becoming known as ‘the new Lex Fridman.’"
 
 [[writing]]
 url = "https://meridian.mercury.com/byrne-hobart"
 name = "Byrne Hobart, the unlikely oracle"
+featured = 3
+image = "byrne.png"
+image_alt = "Image for: Byrne Hobart"
+summary = "How the hedge fund analyst turned writer makes the future look clear, even without a crystal ball."
 
 [[writing]]
 url = "https://meridian.mercury.com/emmett-shear-part-one"
 name = "Emmett Shear on AI's culture wars"
+featured = 2
+image = "emmett.png"
+image_alt = "Image for: Emmett Shear"
+summary = "The former interim CEO of OpenAI demystifies the various factions of AI and its risk to humanity."
 
 [[writing]]
 url = "https://meridian.mercury.com/sheel-mohnot"

@@ -1,0 +1,13 @@
+    <div id=holder>
+      {{- range sort (where hugo.Data.writing.writing "featured" "!=" nil) "featured" }}
+
+      <div class=small-box>
+        <img src="{{ printf "photos/%s" .image | relURL }}" alt="{{ .image_alt }}">
+        <h3> <a href="{{ .url }}"> {{ .name }}</a>
+        </h3>
+        <p> {{ .summary }}
+        </p>
+      </div>
+      {{- end }}
+
+    </div>

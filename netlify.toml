@@ -1,5 +1,3 @@
-baseURL = "/"
-
 [[headers]]
   for = "/*"
     [headers.values]
@@ -17,17 +15,17 @@ baseURL = "/"
   to = "/404.html"
   status = 404
 
-[[headers]]
-  for = "/fonts/*"
-    [headers.values]
-    Cache-Control = "public, immutable, max-age=31536000"
-
-[[headers]]
-  for = "/photos/*"
-    [headers.values]
-    Cache-Control = "public, immutable, max-age=31536000"
-
+# Stylesheets have a content hash in their filename (Hugo Pipes `fingerprint`),
+# so a changed file always gets a new URL and can be cached forever.
 [[headers]]
   for = "/css/*"
     [headers.values]
     Cache-Control = "public, immutable, max-age=31536000"
+
+# Fonts and photos keep the same URL when replaced, so they must not be
+# immutable. Fonts change rarely: browsers may reuse them for a week.
+# Photos use Netlify's default (revalidate with an ETag on each visit).
+[[headers]]
+  for = "/fonts/*"
+    [headers.values]
+    Cache-Control = "public, max-age=604800"

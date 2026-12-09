@@ -1,0 +1,37 @@
+  <script> 
+
+    function $(id){
+      return document.getElementById(id)
+    }
+
+    let pictureArray = []
+    let captionArray = []
+
+    {{ range hugo.Data.pottery.pictures }}
+      pictureArray.push( {{ .link }} )
+    {{ end }}
+
+    {{ range hugo.Data.pottery.pictures }}
+      captionArray.push( {{ .caption }} )
+    {{ end }}
+
+    console.log(captionArray, pictureArray)
+
+    for(let ele of pictureArray){
+      let tempImg = new Image()
+      tempImg.src = {{ "photos/pottery/" | relURL }} + ele
+    }
+
+    let current = 0
+
+    $("pottery").addEventListener("click", next)
+
+    function next(){
+      let path = {{ "photos/pottery/" | relURL }}
+      $("pottery").src = path + pictureArray[current%pictureArray.length]
+      $("pottery").alt = captionArray[current%captionArray.length] 
+      $("pottery-caption").innerText = captionArray[current%captionArray.length] 
+      current += 1
+    }
+
+  </script>

@@ -1,0 +1,39 @@
+{{- /* Shared <head> for every page. Home and inner pages differ only in title, description and stylesheet. */ -}}
+{{- $title := site.Title }}
+{{- $description := site.Params.description }}
+{{- if not .IsHome }}
+  {{- $title = printf "%s · %s" .Title site.Title }}
+  {{- with .Description }}{{ $description = . }}{{ end }}
+{{- end }}
+{{- $url := printf "%s%s" site.Params.canonicalURL .RelPermalink }}
+{{- $image := printf "%s/%s" site.Params.canonicalURL site.Params.shareImage }}
+<meta charset="utf-8">
+  {{ hugo.Generator }}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ $url }}">
+  <link rel="icon" href="{{ "photos/favicon.ico" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "photos/favicon.ico" | relURL }}">
+
+  {{- /* Open Graph and Twitter/X link previews */}}
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+  <meta property="og:url" content="{{ $url }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:image" content="{{ $image }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@freeshreeda">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $description }}">
+  <meta name="twitter:image" content="{{ $image }}">
+
+  {{- range slice "Windsor-bold" "Fruances" "Windsor" "Univers-semi" "Univers-bold" }}
+  <link rel="preload" as="font" type="font/woff2" href="{{ printf "fonts/%s.woff2" . | relURL }}" crossorigin>
+  {{- end }}
+
+  {{- /* Each page type has its own stylesheet. Fingerprinted, so netlify.toml can cache /css/* forever. */}}
+  {{- $css := resources.Get "css/page.css" }}
+  {{- if .IsHome }}{{ $css = resources.Get "css/home.css" }}{{ end }}
+  {{- $css = $css | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

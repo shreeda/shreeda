@@ -6,7 +6,7 @@ The Hugo site and theme for Shreeda Segan's personal homepage: writing, reading,
 
 ![Full homepage](docs/screenshots/full-page.png)
 
-Most of the homepage lives in one template, [`layouts/index.html`](layouts/index.html). Lists such as articles, albums, books and links come from TOML files in [`data/`](data/). To change a list, edit its data file. You don't need to touch the HTML.
+The homepage is [`layouts/home.html`](layouts/home.html), which pulls in one partial per section from [`layouts/_partials/home/`](layouts/_partials/home/). Lists such as articles, featured cards, PRs, albums, books and links come from TOML files in [`data/`](data/). To change a list, edit its data file. You don't need to touch the HTML.
 
 ---
 
@@ -20,10 +20,10 @@ The page starts with three columns and continues as full-width bands below them.
 
 | Section | What it shows | Where to edit |
 | --- | --- | --- |
-| **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/index.html`, image at `static/photos/shreeda.jpg` |
+| **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `static/photos/shreeda.jpg` |
 | **Writer** | Meridian (Mercury's magazine), a short bio and a numbered list of published articles | Article list: [`data/writing.toml`](data/writing.toml) |
-| **Reader** | Yak Collective and the weekly Governance Studies reading group | `layouts/index.html` |
-| **On The Internet** | Twitter, Farcaster, LinkedIn, résumé and email, plus a pull quote | `layouts/index.html`, résumé at `static/resume/resume.pdf` |
+| **Reader** | Yak Collective and the weekly Governance Studies reading group | `layouts/_partials/home/intro.html` |
+| **On The Internet** | Twitter, Farcaster, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
 
 ### 2. Things I Love and Powerlifting
 
@@ -33,10 +33,10 @@ The middle and right columns cover personal interests.
 
 | Section | What it shows | Where to edit |
 | --- | --- | --- |
-| **Things I Love** | An epigraph and a short prose passage | `layouts/index.html` |
+| **Things I Love** | An epigraph and a short prose passage | `layouts/_partials/home/interests.html` |
 | **Music** | Favorite albums, each with a one-line note | [`data/music.toml`](data/music.toml) (`blurb` + `[[artists]]`) |
 | **Movies** | Favorite films, each linked to a write-up | [`data/movies.toml`](data/movies.toml) (`blurb` + `[[movies]]`) |
-| **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | `layouts/index.html`, photo at `static/photos/lifting.png` |
+| **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `static/photos/lifting.png` |
 | **Pottery** | A slideshow. Clicking the image shows the next piece | [`data/pottery.toml`](data/pottery.toml), images in `static/photos/pottery/` |
 
 ### 3. Bookshelf
@@ -52,7 +52,7 @@ Two shelves of book covers that scroll sideways. A cover can link to a page abou
 
 ![Featured articles](docs/screenshots/holder.png)
 
-Three cards, each with an image, a title and a one-line summary, highlighting selected Meridian pieces. They are written directly in `layouts/index.html` (`#holder`) and are not generated from `data/writing.toml`.
+Three cards, each with an image, a title and a one-line summary, highlighting selected Meridian pieces. They come from [`data/writing.toml`](data/writing.toml): any article with `featured = N` (plus `image`, `image_alt` and `summary`) gets a card, ordered by N.
 
 ### 5. Topics table and Blogroll
 
@@ -70,7 +70,7 @@ To the right, the **Blogroll** lists blogs from [`data/blogroll.toml`](data/blog
 
 ![Internet writing essay](docs/screenshots/middle.png)
 
-A short essay on "internet writers" that links to the Internet Writer Workflows post on Substack. It is written directly in `layouts/index.html` (`#middle`).
+A short essay on "internet writers" that links to the Internet Writer Workflows post on Substack. It is written directly in `layouts/_partials/home/essay.html`.
 
 ### Footer
 
@@ -107,7 +107,7 @@ Tags put the note in the matching row of the homepage topics table. `content/fut
 
 <img src="docs/screenshots/mobile.png" alt="Mobile layout" width="320">
 
-Below about 700px wide, the columns stack into one. The breakpoints are in `layouts/partials/style.html`.
+Below about 700px wide, the columns stack into one. The breakpoints are in `assets/css/home.css` and `assets/css/page.css`.
 
 ---
 
@@ -115,13 +115,18 @@ Below about 700px wide, the columns stack into one. The breakpoints are in `layo
 
 ```
 layouts/
-  index.html              homepage (all sections above)
-  _default/               baseof, list (/notes/), single (a note), taxonomy
-  partials/style.html     all CSS, fonts and responsive breakpoints
+  baseof.html             page skeleton shared by every page
+  home.html               homepage: includes the section partials
+  single.html, list.html  a note, and the /notes/ index
+  _partials/head.html     <head>: title, link previews, fonts, stylesheet
+  _partials/home/         one partial per homepage section
+assets/css/               home.css (homepage) and page.css (notes); minified
+                          and fingerprinted at build time
 data/                     TOML lists the homepage reads
+hugo.toml                 site config: title, description, link-preview URL
 content/notes/            published notes
 content/tags/             display titles for tags
-static/                   photos, fonts, CSS, résumé
+static/                   photos, fonts, résumé
 public/                   build output (gitignored)
 docs/screenshots/         images used in this README
 ```
