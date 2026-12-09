@@ -1,7 +1,7 @@
 {{ define "main" }}
 
   <div id=header>
-    <h1><a href="/"> {{ .Title }} </a></h1>
+    <h1><a href="{{ "" | relURL }}"> {{ .Title }} </a></h1>
     <div class=subtitle> {{ .Description }} </div>
   </div>
 

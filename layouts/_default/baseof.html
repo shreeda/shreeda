@@ -8,9 +8,9 @@
   <title> Shreeda Segan </title>
   <meta name="description" content="{{ .Description }}">
 
-  <link rel="apple-touch-icon" sizes="180x180"  href="/photos/favicon.ico"> 
-  <link rel="icon" type="image/png" sizes="32x32" href="/photos/favicon.ico"> 
-  <link rel="icon" type="image/png" sizes="16x16"  href="/photos/favicon.ico"> 
+  <link rel="apple-touch-icon" sizes="180x180"  href="{{ "photos/favicon.ico" | relURL }}"> 
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "photos/favicon.ico" | relURL }}"> 
+  <link rel="icon" type="image/png" sizes="16x16"  href="{{ "photos/favicon.ico" | relURL }}"> 
 
   <!-- Facebook Open Graph tags -->
 <meta property="og:url" content="https://shreedasegan.com" />
@@ -25,13 +25,13 @@
 <meta name="twitter:description" content="{{ .Description }}" />
 <meta name="twitter:image" content="https:/shreedesagan.com/photos/favicon.ico" />
 
-<link rel="preload" as="font" type="font/woff2" href="/fonts/Windsor-bold.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/Fruances.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/Windsor.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/Univers-semi.woff2" crossorigin/>
-<link rel="preload" as="font" type="font/woff2" href="/fonts/Univers-bold.woff2" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/Windsor-bold.woff2" | relURL }}" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/Fruances.woff2" | relURL }}" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/Windsor.woff2" | relURL }}" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/Univers-semi.woff2" | relURL }}" crossorigin/>
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/Univers-bold.woff2" | relURL }}" crossorigin/>
 
-<link rel="stylesheet" type="text/css" href="/css/styles.css" />
+<link rel="stylesheet" type="text/css" href="{{ "css/styles.css" | relURL }}" />
 
 </head>
 

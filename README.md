@@ -140,7 +140,7 @@ Open http://localhost:1313.
 
 The live site, **https://shreedasegan.com/**, is hosted on Netlify. Netlify rebuilds it on every push to `main` using [`netlify.toml`](netlify.toml), which pins Hugo 0.82.0. The domain's DNS is managed through Google Domains.
 
-[`.github/workflows/hugo.yaml`](.github/workflows/hugo.yaml) also deploys a secondary copy to GitHub Pages at https://shreeda.github.io/shreeda/. That copy isn't the real site, and its images and styles don't load because of the `/shreeda/` subpath.
+[`.github/workflows/hugo.yaml`](.github/workflows/hugo.yaml) also deploys a secondary copy to GitHub Pages at https://shreeda.github.io/shreeda/. The site is served under the `/shreeda/` subpath there, so templates build local URLs with `relURL` and don't hard-code root paths like `/photos/...`.
 
 ## Updating the screenshots
 

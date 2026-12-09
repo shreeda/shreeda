@@ -1,7 +1,7 @@
 @font-face {
       font-family: 'Windsor';
       font-style: normal;
-      src: url('/fonts/Windsor-bold.woff2') format('woff2');
+      src: url('../fonts/Windsor-bold.woff2') format('woff2');
       font-display: swap;
       font-weight: 800;
     }
@@ -9,7 +9,7 @@
     @font-face {
       font-family: 'Fruances';
       font-style: normal;
-      src: url('/fonts/Fruances.woff2') format('woff2');
+      src: url('../fonts/Fruances.woff2') format('woff2');
       font-display: swap;
       font-weight: 200;
     }
@@ -17,7 +17,7 @@
     @font-face {
       font-family: 'Windsor';
       font-style: normal;
-      src: url('/fonts/Windsor.woff2') format('woff2');
+      src: url('../fonts/Windsor.woff2') format('woff2');
       font-display: swap;
       font-weight: 200;
     }
@@ -25,7 +25,7 @@
     /*@font-face {
       font-family: 'Univers';
       font-style: normal;
-      src: url('/fonts/Univers-normal.woff2') format('woff2');
+      src: url('../fonts/Univers-normal.woff2') format('woff2');
       font-display: swap;
       font-weight: 200;
     }*/
@@ -33,7 +33,7 @@
     @font-face {
       font-family: 'Univers';
       font-style: normal;
-      src: url('/fonts/Univers-semi.woff2') format('woff2');
+      src: url('../fonts/Univers-semi.woff2') format('woff2');
       font-display: swap;
       font-weight: 400;
     }
@@ -41,7 +41,7 @@
     @font-face {
       font-family: 'Univers';
       font-style: normal;
-      src: url('/fonts/Univers-bold.woff2') format('woff2');
+      src: url('../fonts/Univers-bold.woff2') format('woff2');
       font-display: swap;
       font-weight: 600;
     }
