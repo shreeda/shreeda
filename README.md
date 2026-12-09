@@ -14,7 +14,7 @@ The homepage is [`layouts/home.html`](layouts/home.html), which pulls in one par
 
 The page starts with three columns and continues as full-width bands below them. Sections appear here in page order.
 
-### 1. Intro column: Writer, Reader, On The Internet
+### 1. Intro column: Writer, Work, On The Internet
 
 ![Intro column](docs/screenshots/left.png)
 
@@ -23,7 +23,7 @@ The page starts with three columns and continues as full-width bands below them.
 | **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.png` |
 | **Writer** | A short bio, the featured articles and a link to the [writing page](#writing-page) | Articles: [`data/writing.toml`](data/writing.toml) |
 | **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
-| **On The Internet** | X, Farcaster, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
+| **On The Internet** | X, Farcaster, the notepad, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
 
 ### 2. Things I Love and Powerlifting
 
@@ -81,6 +81,8 @@ Credits for Hugo, the typefaces (Windsor, Univers, Fruances) and the designer.
 
 ## Writing page
 
+![Writing page](docs/screenshots/writing.png)
+
 `/writing/` lists everything Shreeda has published. Its template is [`layouts/writing/list.html`](layouts/writing/list.html).
 
 - **Selected**: a carousel of the featured articles, with their images.
@@ -116,6 +118,28 @@ Body in Markdown...
 Tags put the note in the matching row of the homepage topics table. `content/future-notes/` holds drafts that are not published yet.
 
 ---
+
+
+## Notepad
+
+![Notepad](docs/screenshots/notepad.png)
+
+`/notepad/` is a stream of short entries, all on one page with the newest first, in Judah's margin-note design. Each entry also gets its own page. To add one, create a Markdown file in [`content/notepad/`](content/notepad/):
+
+```markdown
+---
+title: "A title"
+date: 2026-12-09
+---
+
+A few paragraphs.
+
+<div class=sidenote> A comment that sits in the left margin, next to the paragraph after it. </div>
+
+More text.
+```
+
+On the notepad page each entry's date sits in the margin. Margin notes are hidden on small screens, so don't put anything essential in them. Use `<div class=sidenote>` rather than `<aside>`, because several unnamed `<aside>` elements on one page fail the HTML check. Notes in `content/notes/` can use margin notes too.
 
 ## Mobile
 

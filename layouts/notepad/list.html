@@ -1,0 +1,22 @@
+{{ define "main" }}
+
+  <div id=header>
+    <h1><a href="{{ "" | relURL }}"> {{ .Title }} </a></h1>
+    <div class=subtitle> {{ .Description }} </div>
+  </div>
+
+  <main>
+    {{ .Content }}
+
+    {{- range .Pages.ByDate.Reverse }}
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <div class=entry>
+      <div class=sidenote> {{ .Date | time.Format "January 2, 2006" }} </div>
+      {{ .Content }}
+    </div>
+    {{- end }}
+
+    <p> <br> Go back <a href="{{ "" | relURL }}">home.</a> </p>
+  </main>
+
+{{ end }}
