@@ -3,6 +3,7 @@
 <head>
   <title> Shreeda </title>
     <meta charset="utf-8">
+    {{ hugo.Generator }}
     <meta http-equiv="content-type" content="text/html;charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -53,7 +54,7 @@
          <p>  Most of the tech founders I meet say their first experiences online involved writing code; mine involved writing blogs. I’ve been writing online since I was 8 years old.</p>
 
         <ol>
-          {{ range $.Site.Data.writing.writing }}
+          {{ range hugo.Data.writing.writing }}
           <li> <a href="{{ .url }}">{{ .name }}</a> </li> 
           {{ end }}   
         </ol>
@@ -108,9 +109,9 @@
 
 
         <h4> Music </h4>
-        <p> {{ $.Site.Data.music.blurb }} </p>
+        <p> {{ hugo.Data.music.blurb }} </p>
         <ol>
-          {{ range $.Site.Data.music.artists }}
+          {{ range hugo.Data.music.artists }}
           <li> <a href="{{ .url }}">{{ .name }}</a>: {{ .about }} </li> 
           {{ end }}      
         </ol>
@@ -118,9 +119,9 @@
         <i> There is something important in rhythmic rituals that cannot be fully captured in scholastic-industrial rational thought; it must be experienced to be understood. Nonetheless, it is not magical in the sense of being supernatural or outside the bounds of scholastic-industrial-style inquiry. </i>
 
         <h4> Movies </h4>
-        <p> {{ $.Site.Data.movies.blurb }} </p>
+        <p> {{ hugo.Data.movies.blurb }} </p>
         <ol>
-          {{ range $.Site.Data.movies.movies }}
+          {{ range hugo.Data.movies.movies }}
           <li> <a href="{{ .url }}">{{ .name }}</a>: {{ .about }} </li> 
           {{ end }}      
         </ol>
@@ -189,7 +190,7 @@
           <i> Bookshelf/reading </i> </div>
         <div class=shelf>
 
-         {{ range $.Site.Data.books.firstshelf }}
+         {{ range hugo.Data.books.firstshelf }}
 
          <div class=book><a href="{{ .link }}"> <img src="{{ "photos/bookshelf/" | relURL }}{{ .img }}" alt="A picture of of one of my favourite books."> </a></div>
 
@@ -197,7 +198,7 @@
 
         </div>
         <div class=shelf>
-          {{ range $.Site.Data.books.secondshelf }}
+          {{ range hugo.Data.books.secondshelf }}
 
          <div class=book><a href="{{ .link }}"> <img src="{{ "photos/bookshelf/" | relURL }}{{ .img }}" alt="A picture of of one of my favourite books."> </a></div>
 
@@ -263,7 +264,7 @@
               </ul>
           </td>
           <td>  
-            {{ range (index $.Site.Data.resources $name) }} 
+            {{ range (index hugo.Data.resources $name) }} 
                     <span style="font-size: 1.2em;">[<a style="text-decoration-style:solid;" href="{{ .url }}">{{ .title }}</a>] </span>
                 {{ end}}
           </td>
@@ -275,7 +276,7 @@
       <div id=blogroll>
         <h3> Blogroll </h3>
         <ul>
-          {{ range $.Site.Data.blogroll.blogs }}
+          {{ range hugo.Data.blogroll.blogs }}
           <li><a style="font-weight:400" href="{{ .url }}"> {{ .title }} </a> </li>
           {{ end }}
         </ul>
@@ -322,11 +323,11 @@
     let pictureArray = []
     let captionArray = []
 
-    {{ range $.Site.Data.pottery.pictures }}
+    {{ range hugo.Data.pottery.pictures }}
       pictureArray.push( {{ .link }} )
     {{ end }}
 
-    {{ range $.Site.Data.pottery.pictures }}
+    {{ range hugo.Data.pottery.pictures }}
       captionArray.push( {{ .caption }} )
     {{ end }}
 

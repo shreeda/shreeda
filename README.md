@@ -122,13 +122,13 @@ data/                     TOML lists the homepage reads
 content/notes/            published notes
 content/tags/             display titles for tags
 static/                   photos, fonts, CSS, résumé
-public/                   committed build output (regenerated on every build)
+public/                   build output (gitignored)
 docs/screenshots/         images used in this README
 ```
 
 ## Running locally
 
-Install [Hugo](https://gohugo.io/installation/) (extended). Netlify, which serves the live site, uses v0.82.0, and the GitHub Pages workflow uses v0.111.3. Then run:
+Install [Hugo](https://gohugo.io/installation/). Use the version pinned as `HUGO_VERSION` in [`netlify.toml`](netlify.toml). Then run:
 
 ```sh
 hugo server
@@ -138,9 +138,9 @@ Open http://localhost:1313.
 
 ## Deployment
 
-The live site, **https://shreedasegan.com/**, is hosted on Netlify. Netlify rebuilds it on every push to `main` using [`netlify.toml`](netlify.toml), which pins Hugo 0.82.0. The domain's DNS is managed through Google Domains.
+The live site, **https://shreedasegan.com/**, is hosted on Netlify. Netlify rebuilds it on every push to `main` using [`netlify.toml`](netlify.toml), which also sets the Hugo version. The domain's DNS is managed through Google Domains.
 
-[`.github/workflows/hugo.yaml`](.github/workflows/hugo.yaml) also deploys a secondary copy to GitHub Pages at https://shreeda.github.io/shreeda/. The site is served under the `/shreeda/` subpath there, so templates build local URLs with `relURL` and don't hard-code root paths like `/photos/...`.
+Every pull request runs [`.github/workflows/check.yaml`](.github/workflows/check.yaml), which builds the site with the same Hugo version and fails on deprecation warnings or broken internal links and images.
 
 ## Updating the screenshots
 
