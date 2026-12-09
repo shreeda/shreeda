@@ -1,1 +1,7 @@
+# Hugo build output and caches (Netlify builds these on deploy)
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# macOS
 .DS_Store
