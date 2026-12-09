@@ -3,7 +3,7 @@
       <div class=left-column>
 
          <figure> 
-        <img src="{{ "photos/shreeda.jpg" | relURL }}" alt="A picture of me.">
+        {{ partial "image.html" (dict "path" "shreeda.png" "alt" "A picture of me.") }}
         <figcaption> Born in Delhi; currently in Austin. </figcaption>
         </figure>
 

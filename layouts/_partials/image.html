@@ -1,0 +1,30 @@
+{{- /*
+  Responsive, resized WebP <img> for a file in assets/images/.
+
+  Params (dict):
+    path    file under assets/images/, e.g. "lifting.png"          (required)
+    alt     alt text                                                (required)
+    widths  CSS-pixel display widths to generate (2x each is made), default [330 660]
+    height  instead of widths: fixed display height in CSS px (book covers)
+    sizes   <img sizes>, default fits a column that goes full-width below 700px
+    lazy    true to defer loading until the image is near the viewport
+    id, style  passed through
+*/ -}}
+{{- $src := "" -}}
+{{- $srcset := slice -}}
+{{- with .height -}}
+  {{- $src = (partial "image-resource.html" (dict "path" $.path "height" .)).RelPermalink -}}
+{{- else -}}
+  {{- range .widths | default (slice 330 660) -}}
+    {{- $img := partial "image-resource.html" (dict "path" $.path "width" .) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- $sizes := .sizes | default "(max-width: 700px) calc(100vw - 40px), 350px" -}}
+{{- $srcset = $srcset | uniq -}}
+<img
+  {{- with .id }} id="{{ . }}"{{ end }}
+  {{- with .style }} style="{{ . | safeCSS }}"{{ end }} src="{{ $src }}"
+  {{- if gt (len $srcset) 1 }} srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}"{{ end }} alt="{{ .alt }}"
+  {{- if .lazy }} loading="lazy"{{ end }} decoding="async">

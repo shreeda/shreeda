@@ -22,6 +22,12 @@
     [headers.values]
     Cache-Control = "public, immutable, max-age=31536000"
 
+# Processed images (Hugo image pipeline) are also content-hashed: /images/<name>_hu_<hash>.webp
+[[headers]]
+  for = "/images/*"
+    [headers.values]
+    Cache-Control = "public, immutable, max-age=31536000"
+
 # Fonts and photos keep the same URL when replaced, so they must not be
 # immutable. Fonts change rarely: browsers may reuse them for a week.
 # Photos use Netlify's default (revalidate with an ETag on each visit).

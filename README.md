@@ -20,7 +20,7 @@ The page starts with three columns and continues as full-width bands below them.
 
 | Section | What it shows | Where to edit |
 | --- | --- | --- |
-| **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `static/photos/shreeda.jpg` |
+| **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.png` |
 | **Writer** | Meridian (Mercury's magazine), a short bio and a numbered list of published articles | Article list: [`data/writing.toml`](data/writing.toml) |
 | **Reader** | Yak Collective and the weekly Governance Studies reading group | `layouts/_partials/home/intro.html` |
 | **On The Internet** | Twitter, Farcaster, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
@@ -36,8 +36,8 @@ The middle and right columns cover personal interests.
 | **Things I Love** | An epigraph and a short prose passage | `layouts/_partials/home/interests.html` |
 | **Music** | Favorite albums, each with a one-line note | [`data/music.toml`](data/music.toml) (`blurb` + `[[artists]]`) |
 | **Movies** | Favorite films, each linked to a write-up | [`data/movies.toml`](data/movies.toml) (`blurb` + `[[movies]]`) |
-| **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `static/photos/lifting.png` |
-| **Pottery** | A slideshow. Clicking the image shows the next piece | [`data/pottery.toml`](data/pottery.toml), images in `static/photos/pottery/` |
+| **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `assets/images/lifting.png` |
+| **Pottery** | A slideshow. Clicking the image shows the next piece | [`data/pottery.toml`](data/pottery.toml), images in `assets/images/pottery/` |
 
 ### 3. Bookshelf
 
@@ -46,7 +46,7 @@ The middle and right columns cover personal interests.
 Two shelves of book covers that scroll sideways. A cover can link to a page about the book.
 
 - Edit [`data/books.toml`](data/books.toml). It has two lists, `[[firstshelf]]` and `[[secondshelf]]`, and each entry takes `img` and an optional `link`.
-- Put cover images in `static/photos/bookshelf/`.
+- Put cover images in `assets/images/bookshelf/`. They're resized to the shelf height automatically.
 
 ### 4. Featured articles
 
@@ -122,11 +122,12 @@ layouts/
   _partials/home/         one partial per homepage section
 assets/css/               home.css (homepage) and page.css (notes); minified
                           and fingerprinted at build time
+assets/images/            homepage photos; resized to WebP at build time
 data/                     TOML lists the homepage reads
 hugo.toml                 site config: title, description, link-preview URL
 content/notes/            published notes
 content/tags/             display titles for tags
-static/                   photos, fonts, résumé
+static/                   favicon, fonts, résumé, images used by notes
 public/                   build output (gitignored)
 docs/screenshots/         images used in this README
 ```

@@ -1,6 +1,6 @@
 # Published articles, listed under "Writer" on the homepage.
 # Add `featured = N` (with image, image_alt and summary) to also show an entry
-# as an image card below the bookshelf. N sets the card order. Images go in static/photos/.
+# as an image card below the bookshelf. N sets the card order. Images go in assets/images/.
 
 [[writing]]
 url = "https://meridian.mercury.com/dwarkesh-patel"

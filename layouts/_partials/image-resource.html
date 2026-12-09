@@ -1,0 +1,15 @@
+{{- /*
+  Returns a resized WebP of assets/images/<path>, sized for 2x screens.
+  Params: path, and either width or height (display size in CSS px).
+  Never upscales.
+*/ -}}
+{{- $r := resources.Get (printf "images/%s" .path) -}}
+{{- if not $r }}{{ errorf "image: assets/images/%s not found" .path }}{{ end -}}
+{{- $r = $r.Filter images.AutoOrient -}}
+{{- $spec := "" -}}
+{{- with .height -}}
+  {{- $spec = printf "x%d" (math.Min (mul . 2) $r.Height | int) -}}
+{{- else -}}
+  {{- $spec = printf "%dx" (math.Min (mul .width 2) $r.Width | int) -}}
+{{- end -}}
+{{- return $r.Resize (printf "%s webp q80" $spec) -}}

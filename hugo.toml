@@ -6,7 +6,8 @@ title = "Shreeda Segan"
   description = "Writer, powerlifter"
   # Used for absolute URLs in link previews (og:url, og:image, canonical).
   canonicalURL = "https://shreedasegan.com"
-  shareImage = "photos/shreeda.jpg"
+  # File in assets/images/ used as the link-preview image.
+  shareImage = "shreeda.png"
 
 [markup]
   defaultMarkdownHandler = 'goldmark'

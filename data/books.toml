@@ -3,10 +3,10 @@
 img = "seven-nights.jpg"
 
 [[firstshelf]]
-img = "pattern.jpg"
+img = "pattern.png"
 
 [[firstshelf]]
-img = "tempo.jpg"
+img = "tempo.png"
 link = "https://www.ribbonfarm.com/tempo/"
 
 
@@ -25,7 +25,7 @@ img = "the-sovereign-individual.jpg"
 
 
 [[secondshelf]]
-img = "anthology.jpg"
+img = "anthology.png"
 link = "http://www.notnothing.ooo/books/perry.html"
 
 [[secondshelf]]
