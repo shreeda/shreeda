@@ -22,14 +22,6 @@
       font-weight: 200;
     }
 
-    /*@font-face {
-      font-family: 'Univers';
-      font-style: normal;
-      src: url('../fonts/Univers-normal.woff2') format('woff2');
-      font-display: swap;
-      font-weight: 200;
-    }*/
-
     @font-face {
       font-family: 'Univers';
       font-style: normal;
@@ -106,11 +98,6 @@
       margin-top: 2.5em;
     }
 
-    /*p:nth-of-type(4n+3), p:nth-of-type(4n+4){
-      float: right;
-      margin-left: 30%;
-    }*/
-
     img{
       width: 100%;
       margin-left: 0%;
@@ -140,9 +127,6 @@
     }
 
     th {
-      /*text-decoration: underline;
-      text-decoration-style: solid 2px black;
-      text-underline-offset: 4px;*/
       border-bottom: solid 2px black;
     }
 

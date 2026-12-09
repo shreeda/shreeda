@@ -1,4 +1,3 @@
-{{- /* Shared <head> for every page. Home and inner pages differ only in title, description and stylesheet. */ -}}
 {{- $title := site.Title }}
 {{- $description := site.Params.description }}
 {{- if not .IsHome }}
@@ -17,8 +16,6 @@
   <link rel="canonical" href="{{ $url }}">
   <link rel="icon" href="{{ "photos/favicon.ico" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "photos/favicon.ico" | relURL }}">
-
-  {{- /* Open Graph and Twitter/X link previews */}}
   <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
   <meta property="og:url" content="{{ $url }}">
   <meta property="og:title" content="{{ $title }}">
@@ -34,7 +31,7 @@
   <link rel="preload" as="font" type="font/woff2" href="{{ printf "fonts/%s.woff2" . | relURL }}" crossorigin>
   {{- end }}
 
-  {{- /* Each page type has its own stylesheet. Fingerprinted, so netlify.toml can cache /css/* forever. */}}
+  {{- /* Fingerprinted so netlify.toml can cache /css/* as immutable. */}}
   {{- $css := resources.Get "css/page.css" }}
   {{- if .IsHome }}{{ $css = resources.Get "css/home.css" }}{{ end }}
   {{- $css = $css | minify | fingerprint }}
