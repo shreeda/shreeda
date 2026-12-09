@@ -25,11 +25,11 @@
       <button type="button" data-dir="1" aria-label="Next">→</button>
     </div>
 
-    <h2> Everything else </h2>
+    <h2> Everything </h2>
 
     {{- range hugo.Data.writing.outlets }}
     {{- $outlet := . }}
-    {{- with where .pieces "featured" "==" nil }}
+    {{- with .pieces }}
     <h3> {{ with $outlet.url }}<a href="{{ . }}">{{ $outlet.name }}</a>{{ else }}{{ $outlet.name }}{{ end }} </h3>
     <ul class=cv>
       {{- range . }}
