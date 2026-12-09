@@ -62,7 +62,9 @@ A table with three columns:
 
 - **Topic**: one row per tag. The display name comes from the tag's `title` in `content/tags/<tag>/_index.md`. For example, `design` displays as "Design Systems". Name the folder with hyphens instead of spaces, so the tag `independent studies` lives in `content/tags/independent-studies/`.
 - **My notes**: every note whose front matter includes that tag.
-- **Resources**: outside links for that tag from [`data/resources.toml`](data/resources.toml). The TOML table name must match the tag, for example `[[design]]` or `[[governance]]`.
+- **Resources**: outside links listed under `resources:` in the same `content/tags/<tag>/_index.md`. See [`content/tags/design/_index.md`](content/tags/design/_index.md) for an example.
+
+A tag gets a row as soon as a published note uses it. A tag with no `_index.md` still works and gets an automatic title.
 
 To the right, the **Blogroll** lists blogs from [`data/blogroll.toml`](data/blogroll.toml).
 

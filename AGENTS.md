@@ -47,7 +47,7 @@ If a PR lands on upstream by mistake, close it right away with a short apology a
 ## Hugo gotchas
 
 - **Tags with spaces.** Hugo converts tag names to URL form, so `independent studies` becomes `independent-studies`. Templates should iterate `.Site.Taxonomies.tags` and use `$taxonomy.Pages` and `$taxonomy.Page.Title`, not compare `$name` against `.Params.tags`. Tag folders in `content/tags/` use the hyphenated form.
-- **Topics table resources.** Table names in `data/resources.toml`, such as `[[design]]`, must match the hyphenated tag name.
+- **Topics table.** Each row's title and outside links (`resources:` front matter) come from the tag's own page, `content/tags/<tag>/_index.md`, read through `$taxonomy.Page`. Nothing is looked up by tag name, so spaces and capitals in tags are fine.
 - `content/future-notes/` holds drafts. Its `_index.md` sets `build: {render: never, list: never}` for the section and everything in it, so nothing there is published. To publish a draft, move it to `content/notes/`.
 
 ## Screenshots

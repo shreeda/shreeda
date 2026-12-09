@@ -7,7 +7,8 @@
           <th> RESOURCES </th>
         </thead>
 
-        {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
+        {{- /* One row per tag used by a published note. Title and resources come from content/tags/<tag>/_index.md. */}}
+        {{ range $name, $taxonomy := site.Taxonomies.tags }}
 
         <tr>
           <td> <big> {{ $taxonomy.Page.Title }} </big> </td>
@@ -19,7 +20,7 @@
               </ul>
           </td>
           <td>  
-            {{ range (index hugo.Data.resources $name) }} 
+            {{ range $taxonomy.Page.Params.resources }} 
                     <span style="font-size: 1.2em;">[<a style="text-decoration-style:solid;" href="{{ .url }}">{{ .title }}</a>] </span>
                 {{ end}}
           </td>
