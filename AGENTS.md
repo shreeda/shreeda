@@ -20,10 +20,12 @@ If a PR lands on upstream by mistake, close it right away with a short apology a
 
 ## Deployment
 
-- `.github/workflows/hugo.yaml` builds with Hugo **0.111.3** (extended) and deploys to GitHub Pages at https://shreeda.github.io/shreeda/ on every push to `main`. The site lives under the `/shreeda/` subpath, and CI sets `--baseURL` from `configure-pages`.
-- The `github-pages` environment only accepts deployments from `main`. A `workflow_dispatch` run on another branch will build but fail at the deploy step. That is expected, and it's still a useful way to check that the build works.
-- GitHub retires old action versions. If the deploy fails during "Set up job" with a deprecation error, bump the actions in the workflow to their current major versions after reading their release notes. A `v1` upload action broke all deploys from early 2025 until December 2026.
-- `netlify.toml` exists but pins an old Hugo (0.82.0). GitHub Pages is the active deploy target.
+- **The live site is https://shreedasegan.com/, hosted on Netlify.** The domain's DNS is on Google Domains nameservers and points at Netlify. Netlify rebuilds automatically on every push to `main`, using the settings in `netlify.toml`: `hugo`, published from `public/`, with `HUGO_VERSION = "0.82.0"`.
+- Netlify builds with Hugo **0.82.0**, which is older than the CI version. Avoid template features newer than 0.82. When in doubt, build locally with 0.82.0 too.
+- There is no Netlify config or deploy status in this repo, and GitHub has no checks for it. To confirm a change went live, fetch https://shreedasegan.com/ and look for it.
+- `.github/workflows/hugo.yaml` separately deploys a secondary copy to GitHub Pages at https://shreeda.github.io/shreeda/ with Hugo 0.111.3. That copy is served under `/shreeda/`, but the templates use root paths like `/photos/...`, so its images, fonts and CSS 404. It's not the real site. Treat a passing build there as a useful check, not as proof the live site updated.
+- The `github-pages` environment only accepts deployments from `main`. A `workflow_dispatch` run on another branch will build but fail at the deploy step. That is expected.
+- GitHub retires old action versions. If that workflow fails during "Set up job" with a deprecation error, bump the actions to their current major versions after reading their release notes.
 
 ## Building locally
 

@@ -2,6 +2,8 @@
 
 The Hugo site and theme for Shreeda Segan's personal homepage: writing, reading, powerlifting, pottery, books and notes, all on one long page.
 
+**Live site:** https://shreedasegan.com/
+
 ![Full homepage](docs/screenshots/full-page.png)
 
 Most of the homepage lives in one template, [`layouts/index.html`](layouts/index.html). Lists such as articles, albums, books and links come from TOML files in [`data/`](data/). To change a list, edit its data file. You don't need to touch the HTML.
@@ -126,7 +128,7 @@ docs/screenshots/         images used in this README
 
 ## Running locally
 
-Install [Hugo](https://gohugo.io/installation/) (extended). CI uses v0.111.3. Then run:
+Install [Hugo](https://gohugo.io/installation/) (extended). Netlify, which serves the live site, uses v0.82.0, and the GitHub Pages workflow uses v0.111.3. Then run:
 
 ```sh
 hugo server
@@ -136,7 +138,9 @@ Open http://localhost:1313.
 
 ## Deployment
 
-Each push to `main` runs [`.github/workflows/hugo.yaml`](.github/workflows/hugo.yaml), which builds the site and deploys it to GitHub Pages. There is also a `netlify.toml` for Netlify builds.
+The live site, **https://shreedasegan.com/**, is hosted on Netlify. Netlify rebuilds it on every push to `main` using [`netlify.toml`](netlify.toml), which pins Hugo 0.82.0. The domain's DNS is managed through Google Domains.
+
+[`.github/workflows/hugo.yaml`](.github/workflows/hugo.yaml) also deploys a secondary copy to GitHub Pages at https://shreeda.github.io/shreeda/. That copy isn't the real site, and its images and styles don't load because of the `/shreeda/` subpath.
 
 ## Updating the screenshots
 
