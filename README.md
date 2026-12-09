@@ -58,7 +58,7 @@ Three cards, each with an image, a title and a one-line summary, highlighting se
 
 A table with three columns:
 
-- **Topic**: one row per tag. The display name comes from the tag's `title` in `content/tags/<tag>/_index.md`. For example, `design` displays as "Design Systems".
+- **Topic**: one row per tag. The display name comes from the tag's `title` in `content/tags/<tag>/_index.md`. For example, `design` displays as "Design Systems". Name the folder with hyphens instead of spaces, so the tag `independent studies` lives in `content/tags/independent-studies/`.
 - **My notes**: every note whose front matter includes that tag.
 - **Resources**: outside links for that tag from [`data/resources.toml`](data/resources.toml). The TOML table name must match the tag, for example `[[design]]` or `[[governance]]`.
 
@@ -120,7 +120,7 @@ data/                     TOML lists the homepage reads
 content/notes/            published notes
 content/tags/             display titles for tags
 static/                   photos, fonts, CSS, résumé
-public/                   committed build output (see below)
+public/                   committed build output (regenerated on every build)
 docs/screenshots/         images used in this README
 ```
 
@@ -138,7 +138,6 @@ Open http://localhost:1313.
 
 Each push to `main` runs [`.github/workflows/hugo.yaml`](.github/workflows/hugo.yaml), which builds the site and deploys it to GitHub Pages. There is also a `netlify.toml` for Netlify builds.
 
-> **Note:** `public/` is committed, and a few images exist only there, such as `public/photos/dwarkesh.png`, `emmett.png` and `byrne.png` used by the featured-article cards. A clean build, like `hugo --destination elsewhere`, will show those images as broken. Move them into `static/photos/` so the source is self-contained.
 
 ## Updating the screenshots
 
