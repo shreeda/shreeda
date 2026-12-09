@@ -2,7 +2,6 @@
 title: 'Tech I feel emotional about'
 date: 2023-06-18
 description: "I've been surprised to find myself having a strong emotional attachment to these items."
-tags: ["design"]
 ---
 
 1. Bose Quietcomfort 35 ii

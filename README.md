@@ -1,6 +1,6 @@
 # shreeda
 
-The Hugo site and theme for Shreeda Segan's personal homepage: writing, reading, powerlifting, pottery, books and notes, all on one long page.
+The Hugo site and theme for Shreeda Segan's personal homepage: writing, reading, powerlifting, pottery and books, all on one long page, plus a writing page, notes and a notepad.
 
 **Live site:** https://shreedasegan.com/
 
@@ -23,7 +23,7 @@ The page starts with three columns and continues as full-width bands below them.
 | **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.png` |
 | **Writer** | A short bio, the featured articles and a link to the [writing page](#writing-page) | Articles: [`data/writing.toml`](data/writing.toml) |
 | **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
-| **On The Internet** | X, Farcaster, the notepad, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
+| **On The Internet** | X, Farcaster, the notes and notepad, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
 
 ### 2. Things I Love and Powerlifting
 
@@ -53,21 +53,7 @@ Two shelves of book covers that scroll sideways. A cover can link to a page abou
 
 Three cards, each with an image, a title and a one-line summary. They are the first three featured articles in [`data/writing.toml`](data/writing.toml) (see [Writing page](#writing-page)). Images are cropped to the same portrait shape.
 
-### 5. Topics table and Blogroll
-
-![Topics table and blogroll](docs/screenshots/table.png)
-
-A table with three columns:
-
-- **Topic**: one row per tag. The display name comes from the tag's `title` in `content/tags/<tag>/_index.md`. For example, `design` displays as "Design Systems". Name the folder with hyphens instead of spaces, so the tag `independent studies` lives in `content/tags/independent-studies/`.
-- **My notes**: every note whose front matter includes that tag.
-- **Resources**: outside links listed under `resources:` in the same `content/tags/<tag>/_index.md`. See [`content/tags/design/_index.md`](content/tags/design/_index.md) for an example.
-
-A tag gets a row as soon as a published note uses it. A tag with no `_index.md` still works and gets an automatic title.
-
-To the right, the **Blogroll** lists blogs from [`data/blogroll.toml`](data/blogroll.toml).
-
-### 6. Internet writing essay
+### 5. Internet writing essay
 
 ![Internet writing essay](docs/screenshots/middle.png)
 
@@ -109,13 +95,12 @@ A note looks like this:
 title: 'Tech I feel emotional about'
 date: 2023-06-18
 description: "Shown next to the title on the note page."
-tags: ["design"]
 ---
 
 Body in Markdown...
 ```
 
-Tags put the note in the matching row of the homepage topics table. `content/future-notes/` holds drafts that are not published yet.
+The homepage links to the notes index from **On The Internet**. `content/future-notes/` holds drafts that are not published yet.
 
 ---
 
@@ -164,7 +149,6 @@ assets/images/            homepage photos; resized to WebP at build time
 data/                     TOML lists the homepage reads
 hugo.toml                 site config: title, description, link-preview URL
 content/notes/            published notes
-content/tags/             display titles for tags
 static/                   favicon, fonts, résumé, images used by notes
 public/                   build output (gitignored)
 docs/screenshots/         images used in this README

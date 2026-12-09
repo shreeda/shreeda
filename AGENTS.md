@@ -52,15 +52,13 @@ Run `bun install` once, then `bun run lint` before opening a PR. It needs `hugo`
 - Keep editable content in `data/*.toml` or front matter, not in HTML.
 - **Images on the homepage live in `assets/images/`** and must be rendered with `{{ partial "image.html" (dict "path" "x.png" "alt" "...") }}`. It resizes to WebP at 2x the display size, adds `srcset`, and takes `lazy`, `widths`, `height`, `id` and `style`. `image-resource.html` returns just the resized resource, which the pottery slideshow uses. Originals can be any size: the pottery photos are 4032×3024 phone shots. Make sure the file extension matches the real format. Hugo picks the decoder by extension, and several `.jpg` files here were actually PNGs.
 - Processed images are published under `/images/` with a content hash and cached as immutable. `static/photos/` still holds the favicon and images used only by notes or drafts.
-- `taxonomy.html` and `term.html` are intentionally empty so Hugo skips tag pages. The tags only drive the homepage topics table.
+- Tag pages are off (`disableKinds` in `hugo.toml`), and nothing uses tags. The homepage once had a topics table built from them, which Shreeda removed.
 - Before merging a layout or CSS change, compare full-page screenshots of the home page and notes pages before and after, at desktop and mobile widths. A stray `<style>` tag left in a `.css` file once silently dropped the whole `body` rule.
 
 ## Hugo gotchas
 
-- **Tags with spaces.** Hugo converts tag names to URL form, so `independent studies` becomes `independent-studies`. Templates should iterate `.Site.Taxonomies.tags` and use `$taxonomy.Pages` and `$taxonomy.Page.Title`, not compare `$name` against `.Params.tags`. Tag folders in `content/tags/` use the hyphenated form.
-- **Topics table.** Each row's title and outside links (`resources:` front matter) come from the tag's own page, `content/tags/<tag>/_index.md`, read through `$taxonomy.Page`. Nothing is looked up by tag name, so spaces and capitals in tags are fine.
 - `content/future-notes/` holds drafts. Its `_index.md` sets `build: {render: never, list: never}` for the section and everything in it, so nothing there is published. To publish a draft, move it to `content/notes/`.
 
 ## Screenshots
 
-The README embeds screenshots from `docs/screenshots/`. After a visual change, retake the affected ones from a local build: desktop at 1440×900 and mobile at 390×844 with 2× scale, as element crops of `#left`, `.big-picture`, `#holder`, `.table-holder` and `#middle`. Make sure every image has loaded before capturing.
+The README embeds screenshots from `docs/screenshots/`. After a visual change, retake the affected ones from a local build: desktop at 1440×900 and mobile at 390×844 with 2× scale, as element crops of `#left`, `.big-picture`, `#holder` and `#middle`. Make sure every image has loaded before capturing.

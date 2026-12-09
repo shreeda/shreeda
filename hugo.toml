@@ -1,6 +1,8 @@
 baseURL = "/"
 locale = "en-US"
 title = "Shreeda Segan"
+# No tag or category pages.
+disableKinds = ["taxonomy", "term"]
 
 [params]
   description = "Writer, powerlifter"
