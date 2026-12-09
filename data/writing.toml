@@ -2,7 +2,7 @@
 # as an image card below the bookshelf. N sets the card order. Images go in assets/images/.
 
 [[writing]]
-url = "https://meridian.mercury.com/dwarkesh-patel"
+url = "https://mercury.com/blog/dwarkesh-patel"
 name = "The future belongs to those who prepare like Dwarkesh Patel"
 featured = 1
 image = "dwarkesh.png"
@@ -10,7 +10,7 @@ image_alt = "Image for: Dwarkesh Patel"
 summary = "How the rising star of podcasting eschews the breadth v. depth dilemma and is quickly becoming known as ‘the new Lex Fridman.’"
 
 [[writing]]
-url = "https://meridian.mercury.com/byrne-hobart"
+url = "https://mercury.com/blog/byrne-hobart"
 name = "Byrne Hobart, the unlikely oracle"
 featured = 3
 image = "byrne.png"
@@ -18,7 +18,7 @@ image_alt = "Image for: Byrne Hobart"
 summary = "How the hedge fund analyst turned writer makes the future look clear, even without a crystal ball."
 
 [[writing]]
-url = "https://meridian.mercury.com/emmett-shear-part-one"
+url = "https://mercury.com/blog/emmett-shear-part-one"
 name = "Emmett Shear on AI's culture wars"
 featured = 2
 image = "emmett.png"
@@ -26,17 +26,17 @@ image_alt = "Image for: Emmett Shear"
 summary = "The former interim CEO of OpenAI demystifies the various factions of AI and its risk to humanity."
 
 [[writing]]
-url = "https://meridian.mercury.com/sheel-mohnot"
+url = "https://mercury.com/blog/sheel-mohnot"
 name = "Inheriting ambition, Sheel Mohnot"
 
 [[writing]]
-url = "https://meridian.mercury.com/tim-beiko"
+url = "https://mercury.com/blog/tim-beiko"
 name = "Tim Beiko on Ethereum's moonshot"
 
 [[writing]]
-url = "https://meridian.mercury.com/how-jonathan-hillis-cabin-became-a-dao"
+url = "https://mercury.com/blog/how-jonathan-hillis-cabin-became-a-dao"
 name = "How Jonathan Hillis' cabin became a DAO"
 
 [[writing]]
-url = "https://meridian.mercury.com/startups-through-the-hands-of-potters"
+url = "https://mercury.com/blog/startups-through-the-hands-of-potters"
 name = "Startups through the hands of potters"
