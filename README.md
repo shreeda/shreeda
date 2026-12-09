@@ -21,7 +21,7 @@ The page starts with three columns and continues as full-width bands below them.
 | Section | What it shows | Where to edit |
 | --- | --- | --- |
 | **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.png` |
-| **Writer** | Meridian (Mercury's magazine), a short bio and a numbered list of published articles | Article list: [`data/writing.toml`](data/writing.toml) |
+| **Writer** | A short bio, the featured articles and a link to the [writing page](#writing-page) | Articles: [`data/writing.toml`](data/writing.toml) |
 | **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
 | **On The Internet** | X, Farcaster, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
 
@@ -51,7 +51,7 @@ Two shelves of book covers that scroll sideways. A cover can link to a page abou
 
 ![Featured articles](docs/screenshots/holder.png)
 
-Three cards, each with an image, a title and a one-line summary, highlighting selected Meridian pieces. They come from [`data/writing.toml`](data/writing.toml): any article with `featured = N` (plus `image`, `image_alt` and `summary`) gets a card, ordered by N.
+Three cards, each with an image, a title and a one-line summary. They are the first three featured articles in [`data/writing.toml`](data/writing.toml) (see [Writing page](#writing-page)). Images are cropped to the same portrait shape.
 
 ### 5. Topics table and Blogroll
 
@@ -76,6 +76,19 @@ A short essay on "internet writers" that links to the Internet Writer Workflows 
 ### Footer
 
 Credits for Hugo, the typefaces (Windsor, Univers, Fruances) and the designer.
+
+---
+
+## Writing page
+
+`/writing/` lists everything Shreeda has published. Its template is [`layouts/writing/list.html`](layouts/writing/list.html).
+
+- **Selected**: a carousel of the featured articles, with their images.
+- **Everything else**: every other piece, grouped by outlet, CV-style.
+
+All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]` entry has a `name`, an optional `url` and a list of `[[outlets.pieces]]`. Each piece has a `name`, a `url` and a `date`, which is shown exactly as written (`"Oct 2026"`). To add a new article, add a piece under its outlet, or add a new outlet.
+
+To feature an article, give it `featured = N`, an `image` in `assets/images/writing/`, `image_alt` and a one-line `summary`. Featured articles appear in the carousel and in the homepage list in order N, and the first three also get homepage cards.
 
 ---
 

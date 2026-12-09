@@ -303,6 +303,12 @@
       vertical-align: top;
     }
 
+    /* Crop every card image to the same portrait shape. */
+    .small-box img {
+      aspect-ratio: 826 / 956;
+      object-fit: cover;
+    }
+
     .small-box>p {
       text-align: justify;
     }

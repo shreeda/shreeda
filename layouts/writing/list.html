@@ -1,0 +1,54 @@
+{{ define "main" }}
+
+  <div id=header>
+    <h1><a href="{{ "" | relURL }}"> {{ .Title }} </a></h1>
+    <div class=subtitle> {{ .Description }} </div>
+  </div>
+
+  <main>
+    {{ .Content }}
+
+    <h2> Selected </h2>
+
+    <div class=carousel>
+      {{- range partial "writing/featured.html" . }}
+      <div class=slide>
+        <a href="{{ .url }}" tabindex="-1">{{ partial "image.html" (dict "path" (printf "writing/%s" .image) "alt" .image_alt "lazy" true) }}</a>
+        <div class=slide-meta> {{ .outlet }} · {{ .date }} </div>
+        <h4> <a href="{{ .url }}">{{ .name }}</a> </h4>
+        <p> {{ .summary }} </p>
+      </div>
+      {{- end }}
+    </div>
+    <div class=carousel-buttons>
+      <button type="button" data-dir="-1" aria-label="Previous">←</button>
+      <button type="button" data-dir="1" aria-label="Next">→</button>
+    </div>
+
+    <h2> Everything else </h2>
+
+    {{- range hugo.Data.writing.outlets }}
+    {{- $outlet := . }}
+    {{- with where .pieces "featured" "==" nil }}
+    <h3> {{ with $outlet.url }}<a href="{{ . }}">{{ $outlet.name }}</a>{{ else }}{{ $outlet.name }}{{ end }} </h3>
+    <ul class=cv>
+      {{- range . }}
+      <li> <span class=cv-date>{{ .date }}</span> <a href="{{ .url }}">{{ .name }}</a> </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- end }}
+
+    <p> <br> Go back <a href="{{ "" | relURL }}">home.</a> </p>
+  </main>
+
+  <script>
+    document.querySelectorAll('.carousel-buttons button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = document.querySelector('.carousel');
+        c.scrollBy({ left: b.dataset.dir * c.querySelector('.slide').offsetWidth, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+{{ end }}
