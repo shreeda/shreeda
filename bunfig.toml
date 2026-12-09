@@ -1,0 +1,3 @@
+# Run lint tools on Bun's runtime, not whatever Node happens to be installed.
+[run]
+bun = true

@@ -1,6 +1,6 @@
-# Builds the site the same way Netlify does and checks for broken internal
-# links and assets. Netlify (shreedasegan.com) does the actual deploy.
-name: Build and check links
+# Builds the site the same way Netlify does, then lints it. Netlify
+# (shreedasegan.com) does the actual deploy.
+name: Build and lint
 
 on:
   pull_request:
@@ -30,13 +30,34 @@ jobs:
           sudo mv "${{ runner.temp }}/hugo" /usr/local/bin/hugo
           hugo version
 
-      # --panicOnWarning fails the build on deprecation warnings, so a Hugo
-      # upgrade that needs template changes is caught here, not on Netlify.
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Install lint tools
+        run: bun install --frozen-lockfile
+
+      - name: Lint CSS
+        run: bun run lint:css
+
+      # Fails on any Hugo warning (deprecations, path clashes, unused templates),
+      # so a Hugo upgrade that needs template changes is caught here, not on Netlify.
       - name: Build
-        run: hugo --panicOnWarning
+        run: bun run build
+
+      - name: Validate HTML
+        run: bun run lint:html
 
       - name: Check internal links and assets
         uses: lycheeverse/lychee-action@v2.9.0
         with:
           args: --offline --no-progress --root-dir ${{ github.workspace }}/public './public/**/*.html'
           fail: true
+
+      - name: Spell check
+        uses: crate-ci/typos@v1.52.2
+
+      - name: Lint workflows
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/scripts/download-actionlint.bash) 1.7.12
+          ./actionlint -color

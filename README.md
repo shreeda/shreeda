@@ -144,11 +144,18 @@ hugo server
 
 Open http://localhost:1313.
 
+To lint before opening a PR (CSS, Hugo warnings, HTML validity), you also need [Bun](https://bun.sh) (the version is in `package.json` under `packageManager`):
+
+```sh
+bun install
+bun run lint
+```
+
 ## Deployment
 
 The live site, **https://shreedasegan.com/**, is hosted on Netlify. Netlify rebuilds it on every push to `main` using [`netlify.toml`](netlify.toml), which also sets the Hugo version. The domain's DNS is managed through Google Domains.
 
-Every pull request runs [`.github/workflows/check.yaml`](.github/workflows/check.yaml), which builds the site with the same Hugo version and fails on deprecation warnings or broken internal links and images.
+Every pull request runs [`.github/workflows/check.yaml`](.github/workflows/check.yaml), which builds the site with the same Hugo version and fails on Hugo warnings, invalid HTML, CSS errors, broken internal links or images, and spelling mistakes.
 
 ## Updating the screenshots
 

@@ -9,6 +9,9 @@
 
 [build.environment]
   HUGO_VERSION = "0.172.0"
+  # Netlify runs `bun install` because bun.lock exists. Keep in sync with
+  # "packageManager" in package.json; an older Bun can't read the lockfile.
+  BUN_VERSION = "1.4.5"
 
 [[redirects]]
   from = "/*"

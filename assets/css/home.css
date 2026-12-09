@@ -51,17 +51,22 @@
 
     body>* {
       text-align: initial;
-      font-family: "Univers";
+      font-family: "Univers", sans-serif;
     }
 
     p {
-      font-family: "Univers";
+      font-family: "Univers", sans-serif;
       font-size: 14px;
       line-height: 1.25em;
     }
 
-    big {
+    /* Replaces the obsolete <big> tag. Resets the global span rule below. */
+    .big {
       font-size: 1.25em;
+      margin: 0;
+      font-family: inherit;
+      font-weight: inherit;
+      line-height: inherit;
     }
 
     ul {
@@ -94,7 +99,7 @@
     h1,
     h2 {
       margin: 5px 0px 12px 0px;
-      font-family: "Windsor";
+      font-family: "Windsor", serif;
     }
 
     h1 {
@@ -109,12 +114,12 @@
 
     h3 {
       font-size: 22px;
-      font-family: "Windsor";
+      font-family: "Windsor", serif;
       margin: 20px 0px 10px 0px;
     }
 
     h4 {
-      font-family: "Univers";
+      font-family: "Univers", sans-serif;
       font-weight: 400;
       font-size: 1.6em;
       margin: 1.5em 0px -5px 0px;
@@ -149,7 +154,7 @@
 
     span {
       margin: 0px 20px 0px 0px;
-      font-family: "Windsor";
+      font-family: "Windsor", serif;
       font-weight: 200;
       line-height: 2em;
     }
@@ -209,7 +214,7 @@
     }
 
     .quote {
-      font-family: "Fruances";
+      font-family: "Fruances", serif;
       font-weight: 200;
       font-style: italic;
       font-size: 1.1em;
@@ -219,7 +224,7 @@
 
     td,
     th {
-      font-family: "Univers";
+      font-family: "Univers", sans-serif;
       padding: 5px 0px;
     }
 
@@ -339,7 +344,7 @@
     }
 
     .wide>thead>tr>th {
-      font-family: "Windsor";
+      font-family: "Windsor", serif;
       font-size: 26px;
       padding: 10px;
       border-bottom: dotted 1px #555;
@@ -366,8 +371,8 @@
       width: 30%;
     }
 
-    .wide big {
-      font-family: "Windsor";
+    .wide .big {
+      font-family: "Windsor", serif;
       font-weight: 200;
     }
 
@@ -442,7 +447,6 @@
 
       #blogroll{
         width: 100%;
-        text-align: left;
         padding: 0px;
         text-align: center;
       }
