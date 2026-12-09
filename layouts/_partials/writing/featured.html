@@ -1,0 +1,11 @@
+{{- /* Returns every piece in data/writing.toml with `featured` set, sorted by it, each with its outlet's name added. */}}
+{{- $featured := slice }}
+{{- range hugo.Data.writing.outlets }}
+  {{- $outlet := .name }}
+  {{- range .pieces }}
+    {{- if .featured }}
+      {{- $featured = $featured | append (merge . (dict "outlet" $outlet)) }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- return sort $featured "featured" }}

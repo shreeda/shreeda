@@ -14,10 +14,12 @@
          <p>  Most of the tech founders I meet say their first experiences online involved writing code; mine involved writing blogs. I’ve been writing online since I was 8 years old.</p>
 
         <ol>
-          {{ range hugo.Data.writing.writing }}
-          <li> <a href="{{ .url }}">{{ .name }}</a> </li> 
-          {{ end }}   
+          {{ range partial "writing/featured.html" . }}
+          <li> <a href="{{ .url }}">{{ .name }}</a> </li>
+          {{ end }}
         </ol>
+
+        <p> <a href="{{ "writing/" | relURL }}">→ Everything I've published</a> </p>
 
         <h2> Work </h2>
 

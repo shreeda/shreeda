@@ -1,42 +1,361 @@
-# Add `featured = N` (with image, image_alt and summary) to also show an entry
-# as an image card below the bookshelf. N sets the card order. Images go in assets/images/.
+# Everything Shreeda has published, grouped by outlet. The writing page
+# (/writing/) lists outlets in this order, and pieces in the order written here.
+#
+# Each piece takes `name`, `url` and `date` (shown as written, e.g. "Oct 2026").
+# Add `featured = N` to put a piece in the carousel at the top of the writing
+# page and in the list on the homepage, in order N. A featured piece also needs
+# `image` (a file in assets/images/writing/), `image_alt` and `summary`.
+# The first three featured pieces also appear as cards on the homepage.
 
-[[writing]]
-url = "https://mercury.com/blog/dwarkesh-patel"
-name = "The future belongs to those who prepare like Dwarkesh Patel"
-featured = 1
-image = "dwarkesh.png"
-image_alt = "Image for: Dwarkesh Patel"
-summary = "How the rising star of podcasting eschews the breadth v. depth dilemma and is quickly becoming known as ‘the new Lex Fridman.’"
+[[outlets]]
+name = "Commenda Media"
+url = "https://media.commenda.io/"
 
-[[writing]]
-url = "https://mercury.com/blog/byrne-hobart"
-name = "Byrne Hobart, the unlikely oracle"
-featured = 3
-image = "byrne.png"
-image_alt = "Image for: Byrne Hobart"
-summary = "How the hedge fund analyst turned writer makes the future look clear, even without a crystal ball."
+  [[outlets.pieces]]
+  name = "Daivik Goel on the fintech gap no one competes for"
+  url = "https://media.commenda.io/qa/shor"
+  date = "Jun 2026"
 
-[[writing]]
-url = "https://mercury.com/blog/emmett-shear-part-one"
-name = "Emmett Shear on AI's culture wars"
-featured = 2
-image = "emmett.png"
-image_alt = "Image for: Emmett Shear"
-summary = "The former interim CEO of OpenAI demystifies the various factions of AI and its risk to humanity."
+[[outlets]]
+name = "Arena"
+url = "https://arenamag.com/authors/shreeda-segan"
 
-[[writing]]
-url = "https://mercury.com/blog/sheel-mohnot"
-name = "Inheriting ambition, Sheel Mohnot"
+  [[outlets.pieces]]
+  name = "The AI Next Door"
+  url = "https://arenamag.com/articles/the-ai-next-door"
+  date = "Oct 2026"
+  featured = 1
+  image = "ai-next-door.png"
+  image_alt = "The founders of Town AI sitting on a couch."
+  summary = "I gave Town AI my inbox and calendar to find out what a personal AI can learn about a life."
 
-[[writing]]
-url = "https://mercury.com/blog/tim-beiko"
-name = "Tim Beiko on Ethereum's moonshot"
+  [[outlets.pieces]]
+  name = "When Solar Stops Being Dumb"
+  url = "https://arenamag.com/articles/when-solar-stops-being-dumb"
+  date = "Aug 2026"
 
-[[writing]]
-url = "https://mercury.com/blog/how-jonathan-hillis-cabin-became-a-dao"
-name = "How Jonathan Hillis' cabin became a DAO"
+  [[outlets.pieces]]
+  name = "Navier's PC Moment for the Sea"
+  url = "https://arenamag.com/articles/the-pc-moment-for-the-sea"
+  date = "May 2026"
+  featured = 4
+  image = "navier.png"
+  image_alt = "A Navier hydrofoil boat on the water in front of a city skyline."
+  summary = "Navier's hydrofoiling boats, and its plan to send one across the Atlantic with no one aboard."
 
-[[writing]]
-url = "https://mercury.com/blog/startups-through-the-hands-of-potters"
-name = "Startups through the hands of potters"
+  [[outlets.pieces]]
+  name = "Infinite Nothing, Infinite Everything"
+  url = "https://arenamag.com/articles/infinite-nothing-infinite-everything"
+  date = "Sep 2025"
+  featured = 5
+  image = "aalo.png"
+  image_alt = "Image for: Aalo Atomics."
+  summary = "Matt Loszak and Aalo Atomics' attempt to build nuclear reactors in a factory."
+
+  [[outlets.pieces]]
+  name = "Gen-Z's Capitalist Whisperer"
+  url = "https://arenamag.com/articles/gen-zs-capitalist-whisperer"
+  date = "Dec 2024"
+
+  [[outlets.pieces]]
+  name = "Bubbling Up"
+  url = "https://arenamag.com/articles/bubbling-up"
+  date = "Nov 2024"
+
+[[outlets]]
+name = "The Free Press"
+url = "https://www.thefp.com/w/shreeda-segan"
+
+  [[outlets.pieces]]
+  name = "The Most Influential Talk Show You've Never Heard Of"
+  url = "https://www.thefp.com/p/the-most-influential-talk-show-youve"
+  date = "Sep 2025"
+  featured = 2
+  image = "tbpn.jpg"
+  image_alt = "The two hosts of TBPN in front of a green wall."
+  summary = "How TBPN became Silicon Valley's daily gathering place and source of news."
+
+  [[outlets.pieces]]
+  name = "The Gen Zer Making Capitalism Cool Again"
+  url = "https://www.thefp.com/p/the-gen-z-influencer-making-capitalism"
+  date = "May 2025"
+
+[[outlets]]
+name = "Every"
+url = "https://every.to/@shreedashreeda"
+
+  [[outlets.pieces]]
+  name = "I Used to Write for My CEO. Now I Build Systems That Write Like Him."
+  url = "https://every.to/p/i-used-to-write-for-my-ceo-now-i-build-systems-that-write-like-him"
+  date = "Jul 2025"
+  featured = 3
+  image = "every-ceo.png"
+  image_alt = "Illustration of a classical statue writing with a pen."
+  summary = "The tools I built to draft posts in my CEO's voice and get them onto every platform."
+
+[[outlets]]
+name = "Reason"
+url = "https://reason.com/people/shreeda-segan/"
+
+  [[outlets.pieces]]
+  name = "G.T. School's Bet on Gifted Ed: Cash Rewards, 2 Hours of AI Tutoring, No Lectures"
+  url = "https://reason.com/2026/06/24/g-t-schools-bet-on-gifted-ed-cash-rewards-2-hours-of-ai-tutoring-no-lectures/"
+  date = "Jun 2026"
+
+[[outlets]]
+name = "Meridian, by Mercury"
+url = "https://mercury.com/blog/authors/shreeda-segan"
+
+  [[outlets.pieces]]
+  name = "Noor Siddiqui is reinventing reproduction"
+  url = "https://mercury.com/blog/noor-siddiqui"
+  date = "Aug 2024"
+
+  [[outlets.pieces]]
+  name = "Memory Bank: JJ Tang of Rootly"
+  url = "https://mercury.com/blog/memory-bank-jj-tang-rootly"
+  date = "Mar 2024"
+
+  [[outlets.pieces]]
+  name = "The future belongs to those who prepare like Dwarkesh Patel"
+  url = "https://mercury.com/blog/dwarkesh-patel"
+  date = "Feb 2024"
+  featured = 6
+  image = "dwarkesh.png"
+  image_alt = "Image for: Dwarkesh Patel"
+  summary = "How the rising star of podcasting eschews the breadth v. depth dilemma and is quickly becoming known as ‘the new Lex Fridman.’"
+
+  [[outlets.pieces]]
+  name = "Memory Bank: Tyler Denk of Beehiiv"
+  url = "https://mercury.com/blog/memory-bank-tyler-denk-beehiiv"
+  date = "Feb 2024"
+
+  [[outlets.pieces]]
+  name = "Memory Bank: Ofek Lavian of Forage"
+  url = "https://mercury.com/blog/memory-bank-ofek-lavian-forage"
+  date = "Jan 2024"
+
+  [[outlets.pieces]]
+  name = "Emmett Shear on AI's culture wars"
+  url = "https://mercury.com/blog/emmett-shear-part-one"
+  date = "Dec 2023"
+  featured = 7
+  image = "emmett.png"
+  image_alt = "Image for: Emmett Shear"
+  summary = "The former interim CEO of OpenAI demystifies the various factions of AI and its risk to humanity."
+
+  [[outlets.pieces]]
+  name = "If AI were up to Emmett Shear"
+  url = "https://mercury.com/blog/emmett-shear-part-two"
+  date = "Dec 2023"
+
+  [[outlets.pieces]]
+  name = "Byrne Hobart, the unlikely oracle"
+  url = "https://mercury.com/blog/byrne-hobart"
+  date = "Nov 2023"
+  featured = 8
+  image = "byrne.png"
+  image_alt = "Image for: Byrne Hobart"
+  summary = "How the hedge fund analyst turned writer makes the future look clear, even without a crystal ball."
+
+  [[outlets.pieces]]
+  name = "Memory Bank: Jonathon Barkl of AirGarage"
+  url = "https://mercury.com/blog/memory-bank-jonathon-barkl-airgarage"
+  date = "Nov 2023"
+
+  [[outlets.pieces]]
+  name = "Why Visakan is pivoting to Youtube"
+  url = "https://mercury.com/blog/visakan-veerasamy"
+  date = "May 2023"
+
+  [[outlets.pieces]]
+  name = "David Perell, writing your pivot"
+  url = "https://mercury.com/blog/david-perell"
+  date = "May 2023"
+
+  [[outlets.pieces]]
+  name = "DJ Fresh, musician to machine-learning engineer"
+  url = "https://mercury.com/blog/dj-fresh"
+  date = "May 2023"
+
+  [[outlets.pieces]]
+  name = "Inheriting ambition, Sheel Mohnot"
+  url = "https://mercury.com/blog/sheel-mohnot"
+  date = "May 2023"
+
+  [[outlets.pieces]]
+  name = "How to use AI to bootstrap"
+  url = "https://mercury.com/blog/ai-bootstrapping-jackson-fall"
+  date = "Apr 2023"
+
+  [[outlets.pieces]]
+  name = "Sahil Lavingia thinks you should crowdfund"
+  url = "https://mercury.com/blog/sahil-lavingia-crowdfunding"
+  date = "Apr 2023"
+
+  [[outlets.pieces]]
+  name = "Chase Chapman: inhabiting the internet"
+  url = "https://mercury.com/blog/chase-chapman"
+  date = "Mar 2023"
+
+  [[outlets.pieces]]
+  name = "Startups through the hands of potters, part 2"
+  url = "https://mercury.com/blog/startups-through-the-hands-of-potters-part-2"
+  date = "Jan 2023"
+
+  [[outlets.pieces]]
+  name = "Tim Beiko on Ethereum's moonshot"
+  url = "https://mercury.com/blog/tim-beiko"
+  date = "Dec 2022"
+
+  [[outlets.pieces]]
+  name = "Linear's Tuomas Artman, designing surprising tools"
+  url = "https://mercury.com/blog/tuomas-artman"
+  date = "Oct 2022"
+
+  [[outlets.pieces]]
+  name = "Brian Flynn, wayfinding in web3"
+  url = "https://mercury.com/blog/brian-flynn"
+  date = "Sep 2022"
+
+  [[outlets.pieces]]
+  name = "Misadventures in DAO incorporation"
+  url = "https://mercury.com/blog/dao-incorporation"
+  date = "Sep 2022"
+
+  [[outlets.pieces]]
+  name = "Startups through the hands of potters"
+  url = "https://mercury.com/blog/startups-through-the-hands-of-potters"
+  date = "Jul 2022"
+
+  [[outlets.pieces]]
+  name = "How Jonathan Hillis' cabin became a DAO"
+  url = "https://mercury.com/blog/how-jonathan-hillis-cabin-became-a-dao"
+  date = "Jul 2022"
+
+[[outlets]]
+name = "Mastra"
+url = "https://mastra.ai/authors/shreeda-segan"
+
+  [[outlets.pieces]]
+  name = "How Sanity built a content agent for a CMS used by 1M+ users"
+  url = "https://mastra.ai/customers/sanity"
+  date = "Jan 2026"
+
+  [[outlets.pieces]]
+  name = "How Counsel Health is multiplying the world's clinical capacity"
+  url = "https://mastra.ai/customers/counsel-health"
+  date = "Dec 2025"
+
+  [[outlets.pieces]]
+  name = "How Replit's Agent 3 spins up thousands of Mastra agent sandboxes weekly"
+  url = "https://mastra.ai/customers/replit"
+  date = "Sep 2025"
+
+  [[outlets.pieces]]
+  name = "How SoftBank cut presentation creation from hours to 2 minutes"
+  url = "https://mastra.ai/customers/softbank"
+  date = "Aug 2025"
+
+  [[outlets.pieces]]
+  name = "How Orange Collective vibe-coded their own VC operating system"
+  url = "https://mastra.ai/customers/orange-collective-vc-operating-system"
+  date = "Aug 2025"
+
+  [[outlets.pieces]]
+  name = "How Kestral uses Mastra to turn company knowledge into action"
+  url = "https://mastra.ai/customers/kestral"
+  date = "Jul 2025"
+
+  [[outlets.pieces]]
+  name = "How Artifact is creating ‘Cursor for hardware’"
+  url = "https://mastra.ai/customers/artifact"
+  date = "Jul 2025"
+
+  [[outlets.pieces]]
+  name = "How StarSling is building Cursor for DevOps"
+  url = "https://mastra.ai/customers/starsling"
+  date = "Jul 2025"
+
+  [[outlets.pieces]]
+  name = "Why Vetnio powers their AI veterinary technician with Mastra"
+  url = "https://mastra.ai/customers/vetnio"
+  date = "Jun 2025"
+
+  [[outlets.pieces]]
+  name = "AI Agents Hour: Shreeda takeover (podcast, host)"
+  url = "https://mastra.ai/podcasts/shreeda-takeover-ai-news-and-three-guests"
+  date = "Jun 2025"
+
+[[outlets]]
+name = "Clay"
+url = "https://www.clay.com/blog"
+
+  [[outlets.pieces]]
+  name = "Clay hot takes: why growth marketing and dating are basically the same (with Matthew Quan)"
+  url = "https://www.clay.com/blog/clay-hot-takes-why-growth-marketing-and-dating-are-basically-the-same"
+  date = "Mar 2024"
+
+[[outlets]]
+name = "Summer of Protocols"
+url = "https://protocolized.io/"
+
+  [[outlets.pieces]]
+  name = "Dangerous Dating Protocols"
+  url = "https://protocolized.io/resources/dangerous-dating-protocols"
+  date = "Dec 2023"
+
+[[outlets]]
+name = "Words That Matter"
+url = "https://words.getmatter.com/"
+
+  [[outlets.pieces]]
+  name = "Issue 20, guest-curated reading list"
+  url = "https://words.getmatter.com/p/words-that-matter-issue-20-feat-shreeda"
+  date = "Mar 2024"
+
+[[outlets]]
+name = "Yak Collective"
+url = "https://www.yakcollective.org/"
+
+  [[outlets.pieces]]
+  name = "Archetypes"
+  url = "https://yakcollective.substack.com/p/archetypes"
+  date = "Jun 2023"
+
+  [[outlets.pieces]]
+  name = "A New Old Pattern Language, in The New Old Home"
+  url = "https://www.yakcollective.org/projects/new-old-home"
+  date = "Jun 2020"
+
+[[outlets]]
+name = "Cognitive Surplus (my podcast)"
+url = "https://podcasters.spotify.com/pod/show/cognitivesurplus"
+
+  [[outlets.pieces]]
+  name = "Everyday Aesthetics with Simon Sarris"
+  url = "https://podcasters.spotify.com/pod/show/cognitivesurplus/episodes/Ep-1-5-Everyday-Aesthetics-with-Simon-Sarris-en03ih"
+  date = "Nov 2020"
+
+  [[outlets.pieces]]
+  name = "Interactive Fiction with Daniel Spitz"
+  url = "https://podcasters.spotify.com/pod/show/cognitivesurplus/episodes/Ep-1-Interactive-Fiction-with-Daniel-Spitz-e4p9lj"
+  date = "Jul 2019"
+
+[[outlets]]
+name = "My newsletters"
+
+  [[outlets.pieces]]
+  name = "Lines and Labors, weekly notes"
+  url = "https://linesandlabors.substack.com/archive"
+  date = "2024–2025"
+
+  [[outlets.pieces]]
+  name = "Offline, on building a dating site"
+  url = "https://meetmeoffline.substack.com/archive"
+  date = "2024"
+
+  [[outlets.pieces]]
+  name = "thesis building, essays and journal entries"
+  url = "https://shreeda.substack.com/archive"
+  date = "2018–2024"
