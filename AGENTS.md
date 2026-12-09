@@ -20,25 +20,24 @@ If a PR lands on upstream by mistake, close it right away with a short apology a
 
 ## Deployment
 
-- **The live site is https://shreedasegan.com/, hosted on Netlify.** The domain's DNS is on Google Domains nameservers and points at Netlify. Netlify rebuilds automatically on every push to `main`, using the settings in `netlify.toml`: `hugo`, published from `public/`, with `HUGO_VERSION = "0.82.0"`.
-- Netlify builds with Hugo **0.82.0**, which is older than the CI version. Avoid template features newer than 0.82. When in doubt, build locally with 0.82.0 too.
-- There is no Netlify config or deploy status in this repo, and GitHub has no checks for it. To confirm a change went live, fetch https://shreedasegan.com/ and look for it.
-- `.github/workflows/hugo.yaml` separately deploys a mirror to GitHub Pages at https://shreeda.github.io/shreeda/ with Hugo 0.111.3. A passing deploy there doesn't prove the live Netlify site updated.
-- **The site must work under both `/` (Netlify) and `/shreeda/` (GitHub Pages).** In templates, write local URLs as `{{ "photos/x.jpg" | relURL }}`, with no leading slash. A leading slash makes `relURL` skip the `/shreeda/` prefix. In `static/css/*.css`, use relative paths like `url('../fonts/x.woff2')`. Never hard-code `/photos/...`, `/fonts/...` or `href="/"`.
-- The `github-pages` environment only accepts deployments from `main`. A `workflow_dispatch` run on another branch will build but fail at the deploy step. That is expected.
-- GitHub retires old action versions. If that workflow fails during "Set up job" with a deprecation error, bump the actions to their current major versions after reading their release notes.
+- **The live site is https://shreedasegan.com/, hosted on Netlify.** The domain's DNS is on Google Domains nameservers and points at Netlify. Netlify rebuilds automatically on every push to `main`, using `netlify.toml`: it runs `hugo` and publishes `public/`. There is no other deploy.
+- **`HUGO_VERSION` in `netlify.toml` is the one place the Hugo version is set.** CI reads it from there. To upgrade Hugo, change that line, run `hugo --panicOnWarning` locally with the new version, and fix any deprecation warnings.
+- Netlify reports nothing back to GitHub. To confirm a deploy went live, fetch https://shreedasegan.com/ and check `<meta name="generator">` (it shows the Hugo version) or the content you changed. It usually updates within a minute of merging.
+- `.github/workflows/check.yaml` runs on every PR and on `main`. It builds with the Netlify Hugo version and `--panicOnWarning`, then checks every internal link and asset with lychee. Make sure it passes before merging.
+- In templates, write local URLs as `{{ "photos/x.jpg" | relURL }}`, with no leading slash. In `static/css/*.css`, use relative paths like `url('../fonts/x.woff2')`. Hard-coded root paths broke the site whenever it was served from a subpath.
+- GitHub retires old action versions. If the check fails during "Set up job" with a deprecation error, bump the actions to their current major versions after reading their release notes.
 
 ## Building locally
 
-- Build into a scratch folder, such as `hugo --destination /tmp/site`, so you don't dirty the committed `public/`.
-- `public/` is committed build output, and CI rebuilds it. Assets the site needs must live in `static/`. Anything that exists only in `public/` will be missing from a clean build.
+- `hugo server` for development. For a one-off build, run `hugo --destination /tmp/site`.
+- `public/` is build output and is gitignored. Assets the site needs must live in `static/` or `assets/`.
 - Python's `http.server` drops image requests now and then when Chrome loads many at once. To serve a build for screenshots, use `npx http-server`.
 
 ## Hugo gotchas
 
 - **Tags with spaces.** Hugo converts tag names to URL form, so `independent studies` becomes `independent-studies`. Templates should iterate `.Site.Taxonomies.tags` and use `$taxonomy.Pages` and `$taxonomy.Page.Title`, not compare `$name` against `.Params.tags`. Tag folders in `content/tags/` use the hyphenated form.
 - **Topics table resources.** Table names in `data/resources.toml`, such as `[[design]]`, must match the hyphenated tag name.
-- `content/future-notes/` holds drafts. Don't publish them unless asked.
+- `content/future-notes/` holds drafts. Its `_index.md` sets `build: {render: never, list: never}` for the section and everything in it, so nothing there is published. To publish a draft, move it to `content/notes/`.
 
 ## Screenshots
 
