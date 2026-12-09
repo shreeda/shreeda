@@ -22,8 +22,8 @@ The page starts with three columns and continues as full-width bands below them.
 | --- | --- | --- |
 | **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.png` |
 | **Writer** | Meridian (Mercury's magazine), a short bio and a numbered list of published articles | Article list: [`data/writing.toml`](data/writing.toml) |
-| **Reader** | Yak Collective and the weekly Governance Studies reading group | `layouts/_partials/home/intro.html` |
-| **On The Internet** | Twitter, Farcaster, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
+| **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
+| **On The Internet** | X, Farcaster, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
 
 ### 2. Things I Love and Powerlifting
 
@@ -35,7 +35,6 @@ The middle and right columns cover personal interests.
 | --- | --- | --- |
 | **Things I Love** | An epigraph and a short prose passage | `layouts/_partials/home/interests.html` |
 | **Music** | Favorite albums, each with a one-line note | [`data/music.toml`](data/music.toml) (`blurb` + `[[artists]]`) |
-| **Movies** | Favorite films, each linked to a write-up | [`data/movies.toml`](data/movies.toml) (`blurb` + `[[movies]]`) |
 | **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `assets/images/lifting.png` |
 | **Pottery** | A slideshow. Clicking the image shows the next piece | [`data/pottery.toml`](data/pottery.toml), images in `assets/images/pottery/` |
 

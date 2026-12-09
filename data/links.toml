@@ -2,14 +2,14 @@
 # Rows without a url are shown in bold, not linked.
 
 [[links]]
-label = "Twitter"
+label = "X"
 text = "@freeshreeda"
-url = "https://twitter.com/freeshreeda"
+url = "https://x.com/freeshreeda"
 
 [[links]]
 label = "Farcaster"
 text = "@shreeda"
-url = "https://www.discove.xyz/@shreeda"
+url = "https://farcaster.xyz/shreeda"
 
 [[links]]
 label = "LinkedIn"
