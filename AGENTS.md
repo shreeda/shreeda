@@ -31,16 +31,17 @@ If a PR lands on upstream by mistake, close it right away with a short apology a
 
 - `hugo server` for development. For a one-off build, run `hugo --destination /tmp/site`.
 - `public/` is build output and is gitignored. Assets the site needs must live in `static/` or `assets/`.
-- Python's `http.server` drops image requests now and then when Chrome loads many at once. To serve a build for screenshots, use `npx http-server`.
+- Python's `http.server` drops image requests now and then when Chrome loads many at once. To serve a build for screenshots, use `bunx http-server`.
 
 ## Linting
 
-Run `npm install` once, then `npm run lint` before opening a PR. It needs `hugo` on your PATH. CI runs the same checks plus spelling and workflow lint, and a PR must pass them.
+Run `bun install` once, then `bun run lint` before opening a PR. It needs `hugo` on your PATH. CI runs the same checks plus spelling and workflow lint, and a PR must pass them.
 
 - **stylelint** (`.stylelintrc.json`, recommended rules) on `assets/css/`. It catches CSS that silently drops rules, like the stray `</style>` that once removed the whole `body` rule. Every `font-family` needs a generic fallback (`serif` or `sans-serif`). Univers has no curly quotes, so those characters render in the fallback.
-- **Hugo** with `--panicOnWarning --printPathWarnings --printUnusedTemplates` (`npm run build`).
+- **Hugo** with `--panicOnWarning --printPathWarnings --printUnusedTemplates` (`bun run build`).
 - **html-validate** (`.htmlvalidate.json`) on the built `public/`. Formatting rules are off; structure and accessibility rules are on. It found the incorrectly nested `<a><i>…</a></i>` that made the browser nest every later link inside it. Don't use `<big>`: use `<span class="big">`. Note that home.css has a global `span` rule, which `.big` resets.
 - **lychee** for internal links and assets, **typos** for spelling (`_typos.toml` holds the allowlist) and **actionlint** for `.github/workflows/`. These run in CI only.
+- The tooling uses **Bun, not npm**. The Bun version is `packageManager` in `package.json`, which CI reads, and `BUN_VERSION` in `netlify.toml`. Keep the two in sync: Netlify runs `bun install` on every deploy, and an older Bun can't read `bun.lock`. `bunfig.toml` makes `bun run` use Bun's runtime, so Node isn't needed.
 - Tool versions are pinned exactly in `package.json` and the workflow. When bumping them, pick releases at least two weeks old.
 
 ## Templates and styles

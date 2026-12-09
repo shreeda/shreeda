@@ -30,24 +30,23 @@ jobs:
           sudo mv "${{ runner.temp }}/hugo" /usr/local/bin/hugo
           hugo version
 
-      - uses: actions/setup-node@v7
+      - uses: oven-sh/setup-bun@v2.2.0
         with:
-          node-version: 24
-          cache: npm
+          bun-version-file: package.json
 
       - name: Install lint tools
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Lint CSS
-        run: npm run lint:css
+        run: bun run lint:css
 
       # Fails on any Hugo warning (deprecations, path clashes, unused templates),
       # so a Hugo upgrade that needs template changes is caught here, not on Netlify.
       - name: Build
-        run: npm run build
+        run: bun run build
 
       - name: Validate HTML
-        run: npm run lint:html
+        run: bun run lint:html
 
       - name: Check internal links and assets
         uses: lycheeverse/lychee-action@v2.9.0

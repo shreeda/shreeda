@@ -144,11 +144,11 @@ hugo server
 
 Open http://localhost:1313.
 
-To lint before opening a PR (CSS, Hugo warnings, HTML validity), you also need Node 24:
+To lint before opening a PR (CSS, Hugo warnings, HTML validity), you also need [Bun](https://bun.sh) (the version is in `package.json` under `packageManager`):
 
 ```sh
-npm install
-npm run lint
+bun install
+bun run lint
 ```
 
 ## Deployment
