@@ -138,7 +138,6 @@ Open http://localhost:1313.
 
 Each push to `main` runs [`.github/workflows/hugo.yaml`](.github/workflows/hugo.yaml), which builds the site and deploys it to GitHub Pages. There is also a `netlify.toml` for Netlify builds.
 
-
 ## Updating the screenshots
 
 The images in `docs/screenshots/` were captured from a local build at 1440×900 (desktop) and 390×844 (mobile). Retake them after any visual change.
