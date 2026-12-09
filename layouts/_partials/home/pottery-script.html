@@ -1,34 +1,24 @@
-  <script> 
-
-    function $(id){
-      return document.getElementById(id)
-    }
-
-    let pictureArray = []
-    let captionArray = []
-
-    {{- /* Same size as the <img id=pottery> in interests.html */}}
-    {{- range hugo.Data.pottery.pictures }}
-    pictureArray.push({{ (partial "image-resource.html" (dict "path" (printf "pottery/%s" .link) "width" 660)).RelPermalink }})
-    captionArray.push({{ .caption }})
-    {{- end }}
+  <script>
+    {{- /* Same size as the <img id=pottery> in interests.html. */}}
+    const pottery = [
+      {{- range partial "pottery/pieces.html" . }}
+      { src: {{ (partial "image-resource.html" (dict "path" .path "width" 660)).RelPermalink }}, alt: {{ .alt }}, caption: {{ .caption }} },
+      {{- end }}
+    ]
 
     // Warm the cache for the other pieces once the rest of the page has loaded.
     window.addEventListener("load", () => {
-      for (let ele of pictureArray) {
-        new Image().src = ele
-      }
+      for (const piece of pottery) new Image().src = piece.src
     })
 
     let current = 0
 
-    $("pottery").addEventListener("click", next)
-
-    function next(){
-      $("pottery").src = pictureArray[current%pictureArray.length]
-      $("pottery").alt = captionArray[current%captionArray.length] 
-      $("pottery-caption").innerText = captionArray[current%captionArray.length] 
-      current += 1
-    }
-
+    // Each click shows the next piece, wrapping back to the first.
+    document.getElementById("pottery").addEventListener("click", () => {
+      current = (current + 1) % pottery.length
+      const piece = pottery[current]
+      document.getElementById("pottery").src = piece.src
+      document.getElementById("pottery").alt = piece.alt
+      document.getElementById("pottery-caption").innerText = piece.caption
+    })
   </script>

@@ -36,7 +36,7 @@ The middle and right columns cover personal interests.
 | **Things I Love** | An epigraph and a short prose passage | `layouts/_partials/home/interests.html` |
 | **Music** | Favorite albums, each with a one-line note | [`data/music.toml`](data/music.toml) (`blurb` + `[[artists]]`) |
 | **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `assets/images/lifting.png` |
-| **Pottery** | A slideshow. Clicking the image shows the next piece | [`data/pottery.toml`](data/pottery.toml), images in `assets/images/pottery/` |
+| **Pottery** | A slideshow, newest first. Clicking the image shows the next piece | Add a photo to `assets/images/pottery/`, named by date (`2026-12-09.jpg`), and it appears. Captions are optional, in [`data/pottery.toml`](data/pottery.toml). Use JPEG or PNG, not iPhone HEIC |
 
 ### 3. Bookshelf
 
@@ -85,7 +85,7 @@ Credits for Hugo, the typefaces (Windsor, Univers, Fruances) and the designer.
 
 `/writing/` lists everything Shreeda has published. Its template is [`layouts/writing/list.html`](layouts/writing/list.html).
 
-- **Selected**: a carousel of the featured articles, with their images.
+- **Selected**: a carousel of the featured articles, with their images. The arrows move a screenful at a time and wrap around at either end.
 - **Everything**: every piece, featured ones included, grouped by outlet, CV-style.
 
 All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]` entry has a `name`, an optional `url` and a list of `[[outlets.pieces]]`. Each piece has a `name`, a `url` and a `date`, which is shown exactly as written (`"Oct 2026"`). To add a new article, add a piece under its outlet, or add a new outlet.
