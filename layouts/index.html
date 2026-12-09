@@ -254,16 +254,12 @@
         {{ range $name, $taxonomy := .Site.Taxonomies.tags }}
 
         <tr>
-          <td> <big> {{ with $.Site.GetPage (printf "/tags/%s" $name) }} 
-                        {{ .Title }}  {{ end }} 
-               </big> </td>
+          <td> <big> {{ $taxonomy.Page.Title }} </big> </td>
           <td>  
              <ul style="padding: 0px; padding-top: 0.6em; margin-block-end: 0px;"> 
-                 {{ range $.Site.Pages }} {{ if in .Params.tags $name }} 
-                 <li>
-                          <a href="{{ .Permalink }}"> {{ .Title }} </a> {{ end }} 
-                </li>
-                {{ end }}
+                 {{ range $taxonomy.Pages }}
+                 <li> <a href="{{ .Permalink }}"> {{ .Title }} </a> </li>
+                 {{ end }}
               </ul>
           </td>
           <td>  
