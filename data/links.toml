@@ -1,4 +1,3 @@
-# "On The Internet" table on the homepage.
 # `url` starting with http is an external link; otherwise it's a file in static/.
 # Rows without a url are shown in bold, not linked.
 

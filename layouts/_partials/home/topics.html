@@ -7,7 +7,7 @@
           <th> RESOURCES </th>
         </thead>
 
-        {{- /* One row per tag used by a published note. Title and resources come from content/tags/<tag>/_index.md. */}}
+        {{- /* Title and resources come from content/tags/<tag>/_index.md. */}}
         {{ range $name, $taxonomy := site.Taxonomies.tags }}
 
         <tr>

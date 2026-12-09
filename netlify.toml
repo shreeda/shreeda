@@ -15,14 +15,13 @@
   to = "/404.html"
   status = 404
 
-# Stylesheets have a content hash in their filename (Hugo Pipes `fingerprint`),
-# so a changed file always gets a new URL and can be cached forever.
+# Fingerprinted filenames: a changed file gets a new URL, so it can be cached forever.
 [[headers]]
   for = "/css/*"
     [headers.values]
     Cache-Control = "public, immutable, max-age=31536000"
 
-# Processed images (Hugo image pipeline) are also content-hashed: /images/<name>_hu_<hash>.webp
+# Hugo-processed images are content-hashed too: /images/<name>_hu_<hash>.webp
 [[headers]]
   for = "/images/*"
     [headers.values]
