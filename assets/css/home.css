@@ -292,7 +292,7 @@
       display: flex;
       flex-basis: 100%;
       flex-wrap: wrap;
-      overflow-x: scroll;
+      overflow-x: auto;
       overflow-y: hidden;
       padding: 20px 0%;
     }
@@ -347,47 +347,6 @@
 
     .book > a > img:hover{
       filter: grayscale(0%);
-    }
-
-    .wide>thead>tr>th {
-      font-family: "Windsor", serif;
-      font-size: 26px;
-      padding: 10px;
-      border-bottom: dotted 1px #555;
-    }
-
-    .wide {
-      width: 82%;
-      border: dashed 2px black;
-      border-left: none;
-      margin-bottom: 40px;
-      display: inline-table;
-    }
-
-    .wide td {
-      padding: 20px 15px 0px 15px;
-      vertical-align: top;
-    }
-
-    .wide td:nth-child(1) {
-      width: 26%;
-    }
-
-    .wide td:nth-child(2) {
-      width: 30%;
-    }
-
-    .wide .big {
-      font-family: "Windsor", serif;
-      font-weight: 200;
-    }
-
-    #blogroll {
-      text-align: right;
-      width: calc(17% - 20px);
-      display: inline-block;
-      vertical-align: top;
-      padding: 0px 0px 0px 20px;
     }
 
     #pottery:hover{
@@ -445,20 +404,6 @@
 
       #typeset{
         display: none;
-      }
-
-      .wide{
-        width: 100%;
-      }
-
-      #blogroll{
-        width: 100%;
-        padding: 0px;
-        text-align: center;
-      }
-
-      .table-holder{
-        overflow-x: scroll;
       }
 
       .small-box{

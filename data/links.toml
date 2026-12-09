@@ -17,6 +17,11 @@ text = "@shreeda-segan"
 url = "https://www.linkedin.com/in/shreeda-segan/"
 
 [[links]]
+label = "Notes"
+text = "Longer explorations"
+url = "notes/"
+
+[[links]]
 label = "Notepad"
 text = "Scraps & observations"
 url = "notepad/"
