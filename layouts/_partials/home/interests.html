@@ -37,7 +37,7 @@
 
       <div class=right-column>
       <figure> 
-        <img src="{{ "photos/lifting.png" | relURL }}" alt="A picture of my hitting a tough shoulder press rep."> 
+        {{ partial "image.html" (dict "path" "lifting.png" "alt" "A picture of me hitting a tough shoulder press rep.") }} 
         <figcaption> Hitting a 110lb press PR — yes, I use layback </figcaption> 
       </figure>
         <h4> Powerlifting </h4>
@@ -71,7 +71,7 @@
 
         <p> Click to scroll through some of my favorite pieces below. </p>
 
-        <figure> <img id=pottery src="{{ "photos/pottery/pottery1.jpg" | relURL }}" alt="Example of my pottery">
+        <figure> {{ partial "image.html" (dict "path" "pottery/pottery1.jpg" "alt" "Example of my pottery" "widths" (slice 660) "id" "pottery" "lazy" true) }}
           <figcaption id="pottery-caption"> A small cup I made. </figcaption>
         </figure>
 
@@ -87,7 +87,7 @@
 
          {{ range hugo.Data.books.firstshelf }}
 
-         <div class=book><a href="{{ .link }}"> <img src="{{ "photos/bookshelf/" | relURL }}{{ .img }}" alt="A picture of of one of my favourite books."> </a></div>
+         <div class=book><a href="{{ .link }}"> {{ partial "image.html" (dict "path" (printf "bookshelf/%s" .img) "alt" "A picture of one of my favourite books." "height" 160 "lazy" true) }} </a></div>
 
          {{ end }}
 
@@ -95,7 +95,7 @@
         <div class=shelf>
           {{ range hugo.Data.books.secondshelf }}
 
-         <div class=book><a href="{{ .link }}"> <img src="{{ "photos/bookshelf/" | relURL }}{{ .img }}" alt="A picture of of one of my favourite books."> </a></div>
+         <div class=book><a href="{{ .link }}"> {{ partial "image.html" (dict "path" (printf "bookshelf/%s" .img) "alt" "A picture of one of my favourite books." "height" 160 "lazy" true) }} </a></div>
 
          {{ end }}
         </div>

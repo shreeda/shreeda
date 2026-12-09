@@ -6,7 +6,9 @@
   {{- with .Description }}{{ $description = . }}{{ end }}
 {{- end }}
 {{- $url := printf "%s%s" site.Params.canonicalURL .RelPermalink }}
-{{- $image := printf "%s/%s" site.Params.canonicalURL site.Params.shareImage }}
+{{- /* Link-preview image: a JPEG copy of assets/images/<shareImage>, since not every preview service reads WebP. */}}
+{{- $share := (resources.Get (printf "images/%s" site.Params.shareImage)).Resize "628x jpg q85" }}
+{{- $image := printf "%s%s" site.Params.canonicalURL $share.RelPermalink }}
 <meta charset="utf-8">
   {{ hugo.Generator }}
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

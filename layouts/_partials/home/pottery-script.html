@@ -7,28 +7,25 @@
     let pictureArray = []
     let captionArray = []
 
-    {{ range hugo.Data.pottery.pictures }}
-      pictureArray.push( {{ .link }} )
-    {{ end }}
+    {{- /* Same size as the <img id=pottery> in interests.html */}}
+    {{- range hugo.Data.pottery.pictures }}
+    pictureArray.push({{ (partial "image-resource.html" (dict "path" (printf "pottery/%s" .link) "width" 660)).RelPermalink }})
+    captionArray.push({{ .caption }})
+    {{- end }}
 
-    {{ range hugo.Data.pottery.pictures }}
-      captionArray.push( {{ .caption }} )
-    {{ end }}
-
-    console.log(captionArray, pictureArray)
-
-    for(let ele of pictureArray){
-      let tempImg = new Image()
-      tempImg.src = {{ "photos/pottery/" | relURL }} + ele
-    }
+    // Warm the cache for the other pieces once the rest of the page has loaded.
+    window.addEventListener("load", () => {
+      for (let ele of pictureArray) {
+        new Image().src = ele
+      }
+    })
 
     let current = 0
 
     $("pottery").addEventListener("click", next)
 
     function next(){
-      let path = {{ "photos/pottery/" | relURL }}
-      $("pottery").src = path + pictureArray[current%pictureArray.length]
+      $("pottery").src = pictureArray[current%pictureArray.length]
       $("pottery").alt = captionArray[current%captionArray.length] 
       $("pottery-caption").innerText = captionArray[current%captionArray.length] 
       current += 1
