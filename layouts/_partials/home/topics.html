@@ -2,16 +2,18 @@
 
       <table class=wide>
         <thead>
-          <th> TOPIC </th>
-          <th> MY NOTES </th>
-          <th> RESOURCES </th>
+          <tr>
+            <th scope="col"> TOPIC </th>
+            <th scope="col"> MY NOTES </th>
+            <th scope="col"> RESOURCES </th>
+          </tr>
         </thead>
 
         {{- /* Title and resources come from content/tags/<tag>/_index.md. */}}
         {{ range $name, $taxonomy := site.Taxonomies.tags }}
 
         <tr>
-          <td> <big> {{ $taxonomy.Page.Title }} </big> </td>
+          <td> <span class="big"> {{ $taxonomy.Page.Title }} </span> </td>
           <td>  
              <ul style="padding: 0px; padding-top: 0.6em; margin-block-end: 0px;"> 
                  {{ range $taxonomy.Pages }}

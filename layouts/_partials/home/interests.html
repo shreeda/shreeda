@@ -42,12 +42,14 @@
       </figure>
         <h4> Powerlifting </h4>
          <p style="margin-bottom: -20px;"> Beginning: <b style="font-family: Windsor;"> {{ hugo.Data.lifting.started }} </b></p> <br>
-         <p> Started out at Starting Strength Austin & previously trained under Lee Pavelich. Currently at Home Barbell Club. </p>
+         <p> Started out at Starting Strength Austin &amp; previously trained under Lee Pavelich. Currently at Home Barbell Club. </p>
 
         <table class=two-col>
           <thead>
-            <th> Lift </th>
-            <th> Lifetime PRs </th>
+            <tr>
+              <th scope="col"> Lift </th>
+              <th scope="col"> Lifetime PRs </th>
+            </tr>
           </thead>
           {{- range hugo.Data.lifting.lifts }}
           <tr>

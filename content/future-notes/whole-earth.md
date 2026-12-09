@@ -47,5 +47,5 @@ I've recently wondered whether I could just dispense with the coffee stuff and s
 | Pattern | Thoughts & Ideas |
 |-|-|
 | Messiness | Imperfevt alignemtn and spacing |
-| Heirarchy | Blend of sans and serif to demarcate headings |
+| Hierarchy | Blend of sans and serif to demarcate headings |
 
