@@ -2,6 +2,10 @@
 # first by file name, so name photos by date (2026-12-09.jpg). Use JPEG or PNG:
 # Hugo can't read iPhone HEIC photos, so export those as JPEG first.
 #
+# `first` pins one photo to the front of the slideshow, before the newest.
+# Remove it to show the newest photo first.
+first = "2022-06-19.jpg"
+
 # Captions are optional. Add one per photo, keyed by its file name.
 
 [captions]

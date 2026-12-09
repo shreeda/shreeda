@@ -1,18 +1,29 @@
 {{- /*
   Returns every photo in assets/images/pottery/, newest first (by file name,
-  so name them by date: 2026-12-09.jpg), each as a dict with path (relative to
-  assets/images/), caption (from data/pottery.toml, may be empty) and alt.
+  so name them by date: 2026-12-09.jpg), except that `first` in
+  data/pottery.toml, if set, comes before all the others. Each is a dict with
+  path (relative to assets/images/), caption (may be empty) and alt.
 */ -}}
 {{- with resources.Match "images/pottery/*.{heic,heif,HEIC,HEIF}" }}
   {{- errorf "pottery: %s is HEIC, which Hugo can't read. Export it as JPEG instead." (path.Base (index . 0).Name) }}
 {{- end }}
+{{- $first := hugo.Data.pottery.first | default "" }}
 {{- $pieces := slice }}
+{{- $pinned := slice }}
 {{- range sort (resources.Match "images/pottery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}") "Name" "desc" }}
   {{- $file := path.Base .Name }}
   {{- $caption := index (hugo.Data.pottery.captions | default dict) $file | default "" }}
-  {{- $pieces = $pieces | append (dict
+  {{- $piece := dict
       "path" (strings.TrimPrefix "images/" (strings.TrimLeft "/" .Name))
       "caption" $caption
-      "alt" ($caption | default "A piece of pottery I made.")) }}
+      "alt" ($caption | default "A piece of pottery I made.") }}
+  {{- if eq $file $first }}
+    {{- $pinned = slice $piece }}
+  {{- else }}
+    {{- $pieces = $pieces | append $piece }}
+  {{- end }}
 {{- end }}
-{{- return $pieces }}
+{{- if and $first (not $pinned) }}
+  {{- errorf "pottery: first = %q in data/pottery.toml, but there's no such file in assets/images/pottery/" $first }}
+{{- end }}
+{{- return (append $pieces $pinned) }}
