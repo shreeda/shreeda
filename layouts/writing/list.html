@@ -46,7 +46,9 @@
     document.querySelectorAll('.carousel-buttons button').forEach(function (b) {
       b.addEventListener('click', function () {
         var c = document.querySelector('.carousel');
-        c.scrollBy({ left: b.dataset.dir * c.querySelector('.slide').offsetWidth, behavior: 'smooth' });
+        var w = c.querySelector('.slide').offsetWidth + 24;
+        // Page by however many cards fit, keeping one in view; snapping lines it up.
+        c.scrollBy({ left: b.dataset.dir * Math.max(w, c.clientWidth - w), behavior: 'smooth' });
       });
     });
   </script>
