@@ -57,7 +57,7 @@
 
         <h4> Pottery </h4>
 
-        <p> Click to scroll through some of my favorite pieces below. </p>
+        <p> Click to scroll through some of my work. </p>
 
         {{- with index (partial "pottery/pieces.html" .) 0 }}
         <figure> {{ partial "image.html" (dict "path" .path "alt" .alt "widths" (slice 660) "id" "pottery" "lazy" true) }}
@@ -68,28 +68,6 @@
         <br><br>
 
 
-      </div>
-
-      <div class=big-picture>
-        <div style="margin-top: -30px; margin-bottom: 10px; padding: 0px 10px; background: #F6ECE1; width: fit-content">
-          <i> Bookshelf/reading </i> </div>
-        <div class=shelf>
-
-         {{ range hugo.Data.books.firstshelf }}
-
-         <div class=book><a href="{{ .link }}"> {{ partial "image.html" (dict "path" (printf "bookshelf/%s" .img) "alt" "A picture of one of my favourite books." "height" 160 "lazy" true) }} </a></div>
-
-         {{ end }}
-
-        </div>
-        <div class=shelf>
-          {{ range hugo.Data.books.secondshelf }}
-
-         <div class=book><a href="{{ .link }}"> {{ partial "image.html" (dict "path" (printf "bookshelf/%s" .img) "alt" "A picture of one of my favourite books." "height" 160 "lazy" true) }} </a></div>
-
-         {{ end }}
-        </div>
-        <p> If you have recommendations, <a href="mailto:shreedashreeda@gmail.com">reach out. </a> </p>
       </div>
 
     </div>
