@@ -50,9 +50,9 @@ The markup is `layouts/_partials/home/featured.html`, and the script for the arr
 
 ![Bookshelf](docs/screenshots/bookshelf.png)
 
-Two shelves of book covers that scroll sideways. A cover can link to a page about the book.
+One row of book covers, titled "Books I've enjoyed", that scrolls sideways. A cover can link to a page about the book.
 
-- Edit [`data/books.toml`](data/books.toml). It has two lists, `[[firstshelf]]` and `[[secondshelf]]`, and each entry takes `img` and an optional `link`.
+- Edit [`data/books.toml`](data/books.toml). It is one list, `[[books]]`, in shelf order, and each entry takes `img` and an optional `link`.
 - Put cover images in `assets/images/bookshelf/`. They're resized to the shelf height automatically.
 
 ### 5. Internet writing essay
