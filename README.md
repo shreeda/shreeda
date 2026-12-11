@@ -23,7 +23,7 @@ The page starts with three columns and continues as full-width bands below them.
 | **Name + portrait** | Heading and photo | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.jpg` |
 | **Writer** | A short bio and a link to the [writing page](#writing-page) | `layouts/_partials/home/intro.html` |
 | **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
-| **On The Internet** | X, Farcaster, the notes and notepad, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
+| **On The Internet** | X, LinkedIn and email, plus a pull quote | [`data/links.toml`](data/links.toml) |
 
 ### 2. Things I Love and Powerlifting
 
@@ -50,9 +50,9 @@ The markup is `layouts/_partials/home/featured.html`, and the script for the arr
 
 ![Bookshelf](docs/screenshots/bookshelf.png)
 
-Two shelves of book covers that scroll sideways. A cover can link to a page about the book.
+One row of book covers, titled "Books I've enjoyed", that scrolls sideways. A cover can link to a page about the book.
 
-- Edit [`data/books.toml`](data/books.toml). It has two lists, `[[firstshelf]]` and `[[secondshelf]]`, and each entry takes `img` and an optional `link`.
+- Edit [`data/books.toml`](data/books.toml). It is one list, `[[books]]`, in shelf order, and each entry takes `img` and an optional `link`.
 - Put cover images in `assets/images/bookshelf/`. They're resized to the shelf height automatically.
 
 ### 5. Internet writing essay
@@ -101,7 +101,7 @@ description: "Shown next to the title on the note page."
 Body in Markdown...
 ```
 
-The homepage links to the notes index from **On The Internet**. `content/future-notes/` holds drafts that are not published yet.
+The homepage doesn't link to the notes index; it's at `/notes/`. `content/future-notes/` holds drafts that are not published yet.
 
 ---
 
