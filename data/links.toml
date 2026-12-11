@@ -7,29 +7,9 @@ text = "@freeshreeda"
 url = "https://x.com/freeshreeda"
 
 [[links]]
-label = "Farcaster"
-text = "@shreeda"
-url = "https://farcaster.xyz/shreeda"
-
-[[links]]
 label = "LinkedIn"
 text = "@shreeda-segan"
 url = "https://www.linkedin.com/in/shreeda-segan/"
-
-[[links]]
-label = "Notes"
-text = "Longer explorations"
-url = "notes/"
-
-[[links]]
-label = "Notepad"
-text = "Scraps & observations"
-url = "notepad/"
-
-[[links]]
-label = "Jobs"
-text = "Resume"
-url = "resume/resume.pdf"
 
 [[links]]
 label = "Email"

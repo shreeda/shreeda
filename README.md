@@ -23,7 +23,7 @@ The page starts with three columns and continues as full-width bands below them.
 | **Name + portrait** | Heading and photo | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.jpg` |
 | **Writer** | A short bio and a link to the [writing page](#writing-page) | `layouts/_partials/home/intro.html` |
 | **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
-| **On The Internet** | X, Farcaster, the notes and notepad, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
+| **On The Internet** | X, LinkedIn and email, plus a pull quote | [`data/links.toml`](data/links.toml) |
 
 ### 2. Things I Love and Powerlifting
 
@@ -101,7 +101,7 @@ description: "Shown next to the title on the note page."
 Body in Markdown...
 ```
 
-The homepage links to the notes index from **On The Internet**. `content/future-notes/` holds drafts that are not published yet.
+The homepage doesn't link to the notes index; it's at `/notes/`. `content/future-notes/` holds drafts that are not published yet.
 
 ---
 
