@@ -9,7 +9,7 @@ disableKinds = ["taxonomy", "term"]
   # Used for absolute URLs in link previews (og:url, og:image, canonical).
   canonicalURL = "https://shreedasegan.com"
   # File in assets/images/ used as the link-preview image.
-  shareImage = "shreeda.png"
+  shareImage = "shreeda.jpg"
 
 [markup]
   defaultMarkdownHandler = 'goldmark'
