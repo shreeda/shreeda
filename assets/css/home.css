@@ -162,6 +162,13 @@
       line-height: 2em;
     }
 
+    /* A quote's attribution, on the same line as the quote. Kept in one piece,
+       because a line can otherwise break between the dashes and the name. */
+    .credit {
+      font-style: normal;
+      white-space: nowrap;
+    }
+
     .big-picture {
       width: calc(100% - 70px);
       display: inline-block;
