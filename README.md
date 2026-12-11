@@ -51,7 +51,9 @@ Two shelves of book covers that scroll sideways. A cover can link to a page abou
 
 ![Featured articles](docs/screenshots/holder.png)
 
-Three cards, each with an image, a title and a one-line summary. They are the first three featured articles in [`data/writing.toml`](data/writing.toml) (see [Writing page](#writing-page)). Images are cropped to the same portrait shape.
+A carousel of the featured articles in [`data/writing.toml`](data/writing.toml) (see [Writing page](#writing-page)). Each card has an image, a title and a one-line summary. Three cards show at a time on a wide screen. The row scrolls sideways, and the arrows under it move a screenful at a time and wrap around at either end. Images are cropped to the same portrait shape.
+
+The markup is `layouts/_partials/home/featured.html`, and the script for the arrows is `layouts/_partials/home/featured-script.html`.
 
 ### 5. Internet writing essay
 
@@ -69,14 +71,13 @@ Credits for Hugo, the typefaces (Windsor, Univers, Fruances) and the designer.
 
 ![Writing page](docs/screenshots/writing.png)
 
-`/writing/` lists everything Shreeda has published. Its template is [`layouts/writing/list.html`](layouts/writing/list.html).
+`/writing/` is one list of Shreeda's published writing, newest first, under a heading for each year. Each line shows the title, the outlet and the date. Its template is [`layouts/writing/list.html`](layouts/writing/list.html), and it uses the homepage's stylesheet, `assets/css/home.css`, so the type matches the homepage.
 
-- **Selected**: a carousel of the featured articles, with their images. The arrows move a screenful at a time and wrap around at either end.
-- **Everything**: every piece, featured ones included, grouped by outlet, CV-style.
+All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]` entry has a `name`, an optional `url` and a list of `[[outlets.pieces]]`. Each piece has a `name`, a `url` and a `date`. To add a new article, add a piece under its outlet, or add a new outlet. The order in the file doesn't matter: the page sorts by date. The list is editorial work only: customer stories, company-blog marketing, newsletters, podcasts and reading lists are left out on purpose.
 
-All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]` entry has a `name`, an optional `url` and a list of `[[outlets.pieces]]`. Each piece has a `name`, a `url` and a `date`, which is shown exactly as written (`"Oct 2026"`). To add a new article, add a piece under its outlet, or add a new outlet.
+Write a date as `"Oct 2026"`, or as a year or a range of years (`"2024"`, `"2018–2024"`). It is shown as written. A year or a range is listed at the top of its last year.
 
-To feature an article, give it `featured = N`, an `image` in `assets/images/writing/`, `image_alt` and a one-line `summary`. Featured articles appear in the carousel and in the homepage list in order N, and the first three also get homepage cards.
+To feature an article, give it `featured = N`, an `image` in `assets/images/writing/`, `image_alt` and a one-line `summary`. Use the article's own dek as the summary where it has one. Featured articles appear in the homepage carousel and in the homepage list, in order N.
 
 ---
 
@@ -143,7 +144,7 @@ layouts/
   single.html, list.html  a note, and the /notes/ index
   _partials/head.html     <head>: title, link previews, fonts, stylesheet
   _partials/home/         one partial per homepage section
-assets/css/               home.css (homepage) and page.css (notes); minified
+assets/css/               home.css (homepage, writing page) and page.css (notes); minified
                           and fingerprinted at build time
 assets/images/            homepage photos; resized to WebP at build time
 data/                     TOML lists the homepage reads

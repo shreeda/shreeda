@@ -287,26 +287,48 @@
       vertical-align: top;
     }
 
+    /* Featured articles: a row of cards that scrolls sideways, three in view. */
     #holder {
-      justify-content: space-between;
       display: flex;
-      flex-basis: 100%;
-      flex-wrap: wrap;
+      gap: 8%;
       overflow-x: auto;
       overflow-y: hidden;
-      padding: 20px 0%;
+      scroll-snap-type: x mandatory;
+      padding: 20px 0% 12px;
     }
 
     .small-box {
-      width: 28%;
-      display: inline-block;
-      vertical-align: top;
+      flex: 0 0 28%;
+      scroll-snap-align: start;
     }
 
     /* Crop every card image to the same portrait shape. */
     .small-box img {
+      display: block;
       aspect-ratio: 826 / 956;
       object-fit: cover;
+    }
+
+    #holder-buttons {
+      text-align: right;
+      margin: 0 0 20px;
+    }
+
+    #holder-buttons button {
+      font-family: "Windsor", serif;
+      font-size: 18px;
+      color: #444;
+      background: none;
+      border: solid 1px #444;
+      border-radius: 2em;
+      padding: 0.2em 1em;
+      margin-left: 6px;
+      cursor: pointer;
+    }
+
+    #holder-buttons button:hover {
+      color: #F6ECE1;
+      background: #444;
     }
 
     .small-box>p {
@@ -406,9 +428,28 @@
         display: none;
       }
 
-      .small-box{
-        width: 100%;
-        margin-bottom: 2em;
+      #holder {
+        gap: 20px;
+      }
+
+      .small-box {
+        flex-basis: 80%;
       }
 
      }
+
+    /* Writing page (layouts/writing/list.html): one list of everything, in the homepage's type. */
+    #writing {
+      max-width: 640px;
+      padding: 3% 10%;
+    }
+
+    #writing li {
+      margin-bottom: 12px;
+      line-height: 1.35em;
+    }
+
+    #writing small {
+      display: block;
+      font-weight: 400;
+    }

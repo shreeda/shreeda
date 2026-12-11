@@ -1,8 +1,8 @@
     <div id=holder>
-      {{- range first 3 (partial "writing/featured.html" .) }}
+      {{- range partial "writing/featured.html" . }}
 
       <div class=small-box>
-        {{ partial "image.html" (dict "path" (printf "writing/%s" .image) "alt" .image_alt "lazy" true) }}
+        <a href="{{ .url }}" tabindex="-1">{{ partial "image.html" (dict "path" (printf "writing/%s" .image) "alt" .image_alt "lazy" true) }}</a>
         <h3> <a href="{{ .url }}"> {{ .name }}</a>
         </h3>
         <p> {{ .summary }}
@@ -10,4 +10,8 @@
       </div>
       {{- end }}
 
+    </div>
+    <div id=holder-buttons>
+      <button type="button" data-dir="-1" aria-label="Previous articles">←</button>
+      <button type="button" data-dir="1" aria-label="More articles">→</button>
     </div>

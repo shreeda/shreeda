@@ -33,6 +33,7 @@
 
   {{- /* Fingerprinted so netlify.toml can cache /css/* as immutable. */}}
   {{- $css := resources.Get "css/page.css" }}
-  {{- if .IsHome }}{{ $css = resources.Get "css/home.css" }}{{ end }}
+  {{- /* The writing page shares the homepage's type, so it uses the homepage's stylesheet. */}}
+  {{- if or .IsHome (eq .Section "writing") }}{{ $css = resources.Get "css/home.css" }}{{ end }}
   {{- $css = $css | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
