@@ -57,7 +57,7 @@
 
         <h4> Pottery </h4>
 
-        <p> Click to scroll through some of my favorite pieces below. </p>
+        <p> Click to scroll through some of my work. </p>
 
         {{- with index (partial "pottery/pieces.html" .) 0 }}
         <figure> {{ partial "image.html" (dict "path" .path "alt" .alt "widths" (slice 660) "id" "pottery" "lazy" true) }}
