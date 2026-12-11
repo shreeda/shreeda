@@ -36,7 +36,7 @@ The middle and right columns cover personal interests.
 | **Things I Love** | The heading across both columns (music, powerlifting, pottery), and an epigraph under it | `layouts/_partials/home/interests.html` |
 | **Music** | Favorite albums, each with a one-line note | [`data/music.toml`](data/music.toml) (`blurb` + `[[artists]]`) |
 | **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `assets/images/lifting.png` |
-| **Pottery** | A slideshow. It opens on the cup, then shows the newest pieces first. Clicking the image shows the next piece | Add a photo to `assets/images/pottery/`, named by date (`2026-12-09.jpg`), and it appears. In [`data/pottery.toml`](data/pottery.toml), `first` picks the opening photo, and captions are optional. Use JPEG or PNG, not iPhone HEIC |
+| **Pottery** | A slideshow. It opens on the photo named in `first`, then shows the newest pieces first. Clicking the image shows the next piece | Add a photo to `assets/images/pottery/`, named by date (`2026-12-09.jpg`), and it appears. In [`data/pottery.toml`](data/pottery.toml), `first` picks the opening photo, and captions are optional. Use JPEG or PNG, not iPhone HEIC |
 
 ### 3. Bookshelf
 
