@@ -36,6 +36,10 @@ url = "https://arenamag.com/authors/shreeda-segan"
   name = "When Solar Stops Being Dumb"
   url = "https://arenamag.com/articles/when-solar-stops-being-dumb"
   date = "Aug 2026"
+  featured = 5
+  image = "solar.jpg"
+  image_alt = "Illustration of a red-roofed house beside a large solar panel, by a lake."
+  summary = "Optivolt's case that solar is a technology in its own right, not just cheap, fast power."
 
   [[outlets.pieces]]
   name = "Navier's PC Moment for the Sea"
@@ -50,7 +54,7 @@ url = "https://arenamag.com/authors/shreeda-segan"
   name = "Infinite Nothing, Infinite Everything"
   url = "https://arenamag.com/articles/infinite-nothing-infinite-everything"
   date = "Sep 2025"
-  featured = 5
+  featured = 8
   image = "aalo.png"
   image_alt = "Image for: Aalo Atomics."
   summary = "Matt Loszak and Aalo Atomics' attempt to build nuclear reactors in a factory."
@@ -82,6 +86,10 @@ url = "https://www.thefp.com/w/shreeda-segan"
   name = "The Gen Zer Making Capitalism Cool Again"
   url = "https://www.thefp.com/p/the-gen-z-influencer-making-capitalism"
   date = "May 2025"
+  featured = 6
+  image = "kyla.jpg"
+  image_alt = "Kyla Scanlon at her desk, looking up at a whiteboard."
+  summary = "Kyla Scanlon explains the economy to a generation that feels left behind by capitalism."
 
 [[outlets]]
 name = "Every"
@@ -103,6 +111,10 @@ url = "https://reason.com/people/shreeda-segan/"
   name = "G.T. School's Bet on Gifted Ed: Cash Rewards, 2 Hours of AI Tutoring, No Lectures"
   url = "https://reason.com/2026/06/24/g-t-schools-bet-on-gifted-ed-cash-rewards-2-hours-of-ai-tutoring-no-lectures/"
   date = "Jun 2026"
+  featured = 9
+  image = "gt-school.jpg"
+  image_alt = "Children writing at their desks, overlaid with charts and numbers."
+  summary = "Pamela Hobart on G.T. School, the Texas gifted school that swaps teachers and lectures for AI tutors and guides."
 
 [[outlets]]
 name = "Meridian, by Mercury"
@@ -112,6 +124,10 @@ url = "https://mercury.com/blog/authors/shreeda-segan"
   name = "Noor Siddiqui is reinventing reproduction"
   url = "https://mercury.com/blog/noor-siddiqui"
   date = "Aug 2024"
+  featured = 10
+  image = "noor.jpg"
+  image_alt = "Noor Siddiqui leaning against a wall."
+  summary = "The Orchid founder wants healthier humans, even if that changes how we have children."
 
   [[outlets.pieces]]
   name = "Memory Bank: JJ Tang of Rootly"
@@ -141,7 +157,6 @@ url = "https://mercury.com/blog/authors/shreeda-segan"
   name = "Emmett Shear on AI's culture wars"
   url = "https://mercury.com/blog/emmett-shear-part-one"
   date = "Dec 2023"
-  featured = 6
   image = "emmett.png"
   image_alt = "Image for: Emmett Shear"
   summary = "The former interim CEO of OpenAI demystifies the various factions of AI and its risk to humanity."
