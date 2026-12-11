@@ -8,7 +8,8 @@
 #
 # Add `featured = N` to put a piece in the carousel and the list on the
 # homepage, in order N. A featured piece also needs `image` (a file in
-# assets/images/writing/), `image_alt` and `summary`.
+# assets/images/writing/), `image_alt` and `summary`. Use the article's own
+# dek as the summary where it has one.
 
 [[outlets]]
 name = "Commenda Media"
@@ -30,7 +31,7 @@ url = "https://arenamag.com/authors/shreeda-segan"
   featured = 1
   image = "ai-next-door.jpg"
   image_alt = "The founders of Town AI sitting on a couch."
-  summary = "I gave Town AI my inbox and calendar to find out what a personal AI can learn about a life."
+  summary = "The small worlds and big visions of Town AI."
 
   [[outlets.pieces]]
   name = "When Solar Stops Being Dumb"
@@ -39,7 +40,7 @@ url = "https://arenamag.com/authors/shreeda-segan"
   featured = 5
   image = "solar.jpg"
   image_alt = "Illustration of a red-roofed house beside a large solar panel, by a lake."
-  summary = "Optivolt's case that solar is a technology in its own right, not just cheap, fast power."
+  summary = "The case for solar has been about cost and speed. Optivolt is making the case for solar as a technology in its own right."
 
   [[outlets.pieces]]
   name = "Navier's PC Moment for the Sea"
@@ -48,7 +49,7 @@ url = "https://arenamag.com/authors/shreeda-segan"
   featured = 4
   image = "navier.png"
   image_alt = "A Navier hydrofoil boat on the water in front of a city skyline."
-  summary = "Navier's hydrofoiling boats, and its plan to send one across the Atlantic with no one aboard."
+  summary = "Navier's hydrofoiling boat is about to cross the Atlantic — alone."
 
   [[outlets.pieces]]
   name = "Infinite Nothing, Infinite Everything"
@@ -80,7 +81,7 @@ url = "https://www.thefp.com/w/shreeda-segan"
   featured = 2
   image = "tbpn.jpg"
   image_alt = "The two hosts of TBPN in front of a green wall."
-  summary = "How TBPN became Silicon Valley's daily gathering place and source of news."
+  summary = "Why Silicon Valley can’t stop watching ‘TBPN.’"
 
   [[outlets.pieces]]
   name = "The Gen Zer Making Capitalism Cool Again"
@@ -89,7 +90,7 @@ url = "https://www.thefp.com/w/shreeda-segan"
   featured = 6
   image = "kyla.jpg"
   image_alt = "Kyla Scanlon at her desk, looking up at a whiteboard."
-  summary = "Kyla Scanlon explains the economy to a generation that feels left behind by capitalism."
+  summary = "Despite being one of the richest generations in human history, Gen Z increasingly feels ‘left behind’ by the capitalist system. Kyla Scanlon is here to help."
 
 [[outlets]]
 name = "Every"
@@ -114,7 +115,7 @@ url = "https://reason.com/people/shreeda-segan/"
   featured = 9
   image = "gt-school.jpg"
   image_alt = "Children writing at their desks, overlaid with charts and numbers."
-  summary = "Pamela Hobart on G.T. School, the Texas gifted school that swaps teachers and lectures for AI tutors and guides."
+  summary = "Pamela Hobart of G.T. School says a lot of schools are lying to parents."
 
 [[outlets]]
 name = "Meridian, by Mercury"
@@ -127,7 +128,7 @@ url = "https://mercury.com/blog/authors/shreeda-segan"
   featured = 10
   image = "noor.jpg"
   image_alt = "Noor Siddiqui leaning against a wall."
-  summary = "The Orchid founder wants healthier humans, even if that changes how we have children."
+  summary = "The Orchid founder envisions a world of healthier humans — even if it means changing how we procreate."
 
   [[outlets.pieces]]
   name = "Memory Bank: JJ Tang of Rootly"
@@ -141,7 +142,7 @@ url = "https://mercury.com/blog/authors/shreeda-segan"
   featured = 3
   image = "dwarkesh.png"
   image_alt = "Image for: Dwarkesh Patel"
-  summary = "How the rising star of podcasting eschews the breadth v. depth dilemma and is quickly becoming known as ‘the new Lex Fridman.’"
+  summary = "How the rising star of podcasting eschews the breadth vs. depth dilemma and is quickly becoming known as “the new Lex Fridman.”"
 
   [[outlets.pieces]]
   name = "Memory Bank: Tyler Denk of Beehiiv"

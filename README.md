@@ -77,7 +77,7 @@ All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]
 
 Write a date as `"Oct 2026"`, or as a year or a range of years (`"2024"`, `"2018–2024"`). It is shown as written. A year or a range is listed at the top of its last year.
 
-To feature an article, give it `featured = N`, an `image` in `assets/images/writing/`, `image_alt` and a one-line `summary`. Featured articles appear in the homepage carousel and in the homepage list, in order N.
+To feature an article, give it `featured = N`, an `image` in `assets/images/writing/`, `image_alt` and a one-line `summary`. Use the article's own dek as the summary where it has one. Featured articles appear in the homepage carousel and in the homepage list, in order N.
 
 ---
 
