@@ -20,7 +20,7 @@ The page starts with three columns and continues as full-width bands below them.
 
 | Section | What it shows | Where to edit |
 | --- | --- | --- |
-| **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.png` |
+| **Name + portrait** | Heading and photo | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.jpg` |
 | **Writer** | A short bio and a link to the [writing page](#writing-page) | `layouts/_partials/home/intro.html` |
 | **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
 | **On The Internet** | X, Farcaster, the notes and notepad, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
