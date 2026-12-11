@@ -21,7 +21,7 @@ The page starts with three columns and continues as full-width bands below them.
 | Section | What it shows | Where to edit |
 | --- | --- | --- |
 | **Name + portrait** | Heading, photo and caption ("Born in Delhi; currently in Austin.") | `layouts/_partials/home/intro.html`, image at `assets/images/shreeda.png` |
-| **Writer** | A short bio, the featured articles and a link to the [writing page](#writing-page) | Articles: [`data/writing.toml`](data/writing.toml) |
+| **Writer** | A short bio and a link to the [writing page](#writing-page) | `layouts/_partials/home/intro.html` |
 | **Work** | Commenda, Mercury and freelancing, each with a line of description | `layouts/_partials/home/intro.html` |
 | **On The Internet** | X, Farcaster, the notes and notepad, LinkedIn, résumé and email, plus a pull quote | [`data/links.toml`](data/links.toml), résumé at `static/resume/resume.pdf` |
 
@@ -33,7 +33,7 @@ The middle and right columns cover personal interests.
 
 | Section | What it shows | Where to edit |
 | --- | --- | --- |
-| **Things I Love** | An epigraph and a short prose passage | `layouts/_partials/home/interests.html` |
+| **Things I Love** | An epigraph, above the heading | `layouts/_partials/home/interests.html` |
 | **Music** | Favorite albums, each with a one-line note | [`data/music.toml`](data/music.toml) (`blurb` + `[[artists]]`) |
 | **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `assets/images/lifting.png` |
 | **Pottery** | A slideshow. It opens on the cup, then shows the newest pieces first. Clicking the image shows the next piece | Add a photo to `assets/images/pottery/`, named by date (`2026-12-09.jpg`), and it appears. In [`data/pottery.toml`](data/pottery.toml), `first` picks the opening photo, and captions are optional. Use JPEG or PNG, not iPhone HEIC |
@@ -51,7 +51,7 @@ Two shelves of book covers that scroll sideways. A cover can link to a page abou
 
 ![Featured articles](docs/screenshots/holder.png)
 
-A carousel of the featured articles in [`data/writing.toml`](data/writing.toml) (see [Writing page](#writing-page)). Each card has an image, a title and a one-line summary. Three cards show at a time on a wide screen. The row scrolls sideways, and the arrows under it move a screenful at a time and wrap around at either end. Images are cropped to the same portrait shape.
+Under a "Selected Works" heading, a carousel of the featured articles in [`data/writing.toml`](data/writing.toml) (see [Writing page](#writing-page)). Each card has an image, a title and a one-line summary. Three cards show at a time on a wide screen. The row scrolls sideways, and the arrows beside the heading move a screenful at a time and wrap around at either end. Images are cropped to the same portrait shape.
 
 The markup is `layouts/_partials/home/featured.html`, and the script for the arrows is `layouts/_partials/home/featured-script.html`.
 
@@ -77,7 +77,7 @@ All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]
 
 Write a date as `"Oct 2026"`, or as a year or a range of years (`"2024"`, `"2018–2024"`). It is shown as written. A year or a range is listed at the top of its last year.
 
-To feature an article, give it `featured = N`, an `image` in `assets/images/writing/`, `image_alt` and a one-line `summary`. Use the article's own dek as the summary where it has one. Featured articles appear in the homepage carousel and in the homepage list, in order N.
+To feature an article, give it `featured = N`, an `image` in `assets/images/writing/`, `image_alt` and a one-line `summary`. Use the article's own dek as the summary where it has one. Featured articles appear in the homepage carousel, in order N.
 
 ---
 

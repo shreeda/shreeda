@@ -1,3 +1,10 @@
+    <div id=holder-head>
+      <h2> Selected Works </h2>
+      <div id=holder-buttons>
+        <button type="button" data-dir="-1" aria-label="Previous articles">←</button>
+        <button type="button" data-dir="1" aria-label="More articles">→</button>
+      </div>
+    </div>
     <div id=holder>
       {{- range partial "writing/featured.html" . }}
 
@@ -10,8 +17,4 @@
       </div>
       {{- end }}
 
-    </div>
-    <div id=holder-buttons>
-      <button type="button" data-dir="-1" aria-label="Previous articles">←</button>
-      <button type="button" data-dir="1" aria-label="More articles">→</button>
     </div>
