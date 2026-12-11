@@ -187,6 +187,13 @@
       vertical-align: top;
     }
 
+    /* "Things I Love" spans both columns of #right: music, powerlifting and pottery. */
+    #loves {
+      margin: 5px 20px 15px;
+      padding-bottom: 8px;
+      border-bottom: solid 1px #444;
+    }
+
     .right-column {
       width: calc(49% - 40px);
       display: inline-block;
@@ -433,6 +440,10 @@
 
       #typeset{
         display: none;
+      }
+
+      #loves {
+        margin: 1.5em 0 0.5em;
       }
 
       #holder {
