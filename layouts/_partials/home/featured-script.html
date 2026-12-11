@@ -1,0 +1,15 @@
+  <script>
+    // The arrows under the featured articles (#holder) move a screenful at a time.
+    document.querySelectorAll('#holder-buttons button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = document.getElementById('holder');
+        var dir = Number(b.dataset.dir);
+        var end = c.scrollWidth - c.clientWidth;
+        // At either end, wrap around to the other.
+        if (dir > 0 && c.scrollLeft >= end - 2) return c.scrollTo({ left: 0, behavior: 'smooth' });
+        if (dir < 0 && c.scrollLeft <= 2) return c.scrollTo({ left: end, behavior: 'smooth' });
+        // Scroll snapping lines the cards up.
+        c.scrollBy({ left: dir * c.clientWidth, behavior: 'smooth' });
+      });
+    });
+  </script>

@@ -1,11 +1,12 @@
-# Everything Shreeda has published, grouped by outlet. The writing page
-# (/writing/) lists outlets in this order, and pieces in the order written here.
+# Everything Shreeda has published, grouped by outlet.
 #
-# Each piece takes `name`, `url` and `date` (shown as written, e.g. "Oct 2026").
-# Add `featured = N` to put a piece in the carousel at the top of the writing
-# page and in the list on the homepage, in order N. A featured piece also needs
-# `image` (a file in assets/images/writing/), `image_alt` and `summary`.
-# The first three featured pieces also appear as cards on the homepage.
+# Each piece takes `name`, `url` and `date`: "Oct 2026", or a year or range of
+# years ("2024", "2018–2024"). The writing page (/writing/) sorts every piece
+# by that date, newest first, whatever order they are written in here.
+#
+# Add `featured = N` to put a piece in the carousel and the list on the
+# homepage, in order N. A featured piece also needs `image` (a file in
+# assets/images/writing/), `image_alt` and `summary`.
 
 [[outlets]]
 name = "Commenda Media"
@@ -38,7 +39,7 @@ url = "https://arenamag.com/authors/shreeda-segan"
   name = "Navier's PC Moment for the Sea"
   url = "https://arenamag.com/articles/the-pc-moment-for-the-sea"
   date = "May 2026"
-  featured = 3
+  featured = 4
   image = "navier.png"
   image_alt = "A Navier hydrofoil boat on the water in front of a city skyline."
   summary = "Navier's hydrofoiling boats, and its plan to send one across the Atlantic with no one aboard."
@@ -47,7 +48,7 @@ url = "https://arenamag.com/authors/shreeda-segan"
   name = "Infinite Nothing, Infinite Everything"
   url = "https://arenamag.com/articles/infinite-nothing-infinite-everything"
   date = "Sep 2025"
-  featured = 4
+  featured = 5
   image = "aalo.png"
   image_alt = "Image for: Aalo Atomics."
   summary = "Matt Loszak and Aalo Atomics' attempt to build nuclear reactors in a factory."
@@ -119,7 +120,7 @@ url = "https://mercury.com/blog/authors/shreeda-segan"
   name = "The future belongs to those who prepare like Dwarkesh Patel"
   url = "https://mercury.com/blog/dwarkesh-patel"
   date = "Feb 2024"
-  featured = 5
+  featured = 3
   image = "dwarkesh.png"
   image_alt = "Image for: Dwarkesh Patel"
   summary = "How the rising star of podcasting eschews the breadth v. depth dilemma and is quickly becoming known as ‘the new Lex Fridman.’"

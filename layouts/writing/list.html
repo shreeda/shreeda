@@ -1,61 +1,23 @@
 {{ define "main" }}
-
-  <div id=header>
-    <h1><a href="{{ "" | relURL }}"> {{ .Title }} </a></h1>
-    <div class=subtitle> {{ .Description }} </div>
-  </div>
-
-  <main>
+  <main id=writing>
+    <h1> WRITING </h1>
+    <p> {{ .Description }} </p>
     {{ .Content }}
 
-    <h2> Selected </h2>
-
-    <div class=carousel>
-      {{- range partial "writing/featured.html" . }}
-      <div class=slide>
-        <a href="{{ .url }}" tabindex="-1">{{ partial "image.html" (dict "path" (printf "writing/%s" .image) "alt" .image_alt "lazy" true) }}</a>
-        <div class=slide-meta> {{ .outlet }} · {{ .date }} </div>
-        <h4> <a href="{{ .url }}">{{ .name }}</a> </h4>
-        <p> {{ .summary }} </p>
-      </div>
-      {{- end }}
-    </div>
-    <div class=carousel-buttons>
-      <button type="button" data-dir="-1" aria-label="Previous">←</button>
-      <button type="button" data-dir="1" aria-label="Next">→</button>
-    </div>
-
-    <h2> Everything </h2>
-
-    {{- range hugo.Data.writing.outlets }}
-    {{- $outlet := . }}
-    {{- with .pieces }}
-    <h3> {{ with $outlet.url }}<a href="{{ . }}">{{ $outlet.name }}</a>{{ else }}{{ $outlet.name }}{{ end }} </h3>
-    <ul class=cv>
-      {{- range . }}
-      <li> <span class=cv-date>{{ .date }}</span> <a href="{{ .url }}">{{ .name }}</a> </li>
-      {{- end }}
+    {{- $year := 0 }}
+    {{- range partial "writing/all.html" . }}
+    {{- if ne .year $year }}
+    {{- if $year }}
     </ul>
     {{- end }}
+    {{- $year = .year }}
+    <h2> {{ .year }} </h2>
+    <ul>
     {{- end }}
+      <li> <a href="{{ .url }}">{{ .name }}</a> <small>{{ .outlet }}, {{ .date }}</small> </li>
+    {{- end }}
+    </ul>
 
-    <p> <br> Go back <a href="{{ "" | relURL }}">home.</a> </p>
+    <p> <a href="{{ "" | relURL }}">← Home</a> </p>
   </main>
-
-  <script>
-    document.querySelectorAll('.carousel-buttons button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var c = document.querySelector('.carousel');
-        var dir = Number(b.dataset.dir);
-        var end = c.scrollWidth - c.clientWidth;
-        // At either end, wrap around to the other.
-        if (dir > 0 && c.scrollLeft >= end - 2) return c.scrollTo({ left: 0, behavior: 'smooth' });
-        if (dir < 0 && c.scrollLeft <= 2) return c.scrollTo({ left: end, behavior: 'smooth' });
-        var w = c.querySelector('.slide').offsetWidth + 24;
-        // Page by however many cards fit, keeping one in view; snapping lines it up.
-        c.scrollBy({ left: dir * Math.max(w, c.clientWidth - w), behavior: 'smooth' });
-      });
-    });
-  </script>
-
 {{ end }}
