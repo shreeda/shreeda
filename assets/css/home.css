@@ -388,9 +388,10 @@
       filter: grayscale(0%);
     }
 
-    /* Under the shelf: the recommendations line on the left, arrows on the right. */
+    /* Under the shelf: arrows on the left, the recommendations line on the right. */
     #shelf-foot {
       display: flex;
+      flex-direction: row-reverse;
       justify-content: space-between;
       align-items: baseline;
       gap: 20px;
@@ -399,6 +400,10 @@
 
     .scroll-buttons {
       white-space: nowrap;
+    }
+
+    #shelf-foot .scroll-buttons button:first-child {
+      margin-left: 0;
     }
 
 
