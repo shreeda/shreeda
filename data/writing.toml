@@ -6,7 +6,7 @@
 # years ("2024", "2018–2024"). The writing page (/writing/) sorts every piece
 # by that date, newest first, whatever order they are written in here.
 #
-# Add `featured = N` to put a piece in the carousel and the list on the
+# Add `featured = N` to put a piece in the Selected Works carousel on the
 # homepage, in order N. A featured piece also needs `image` (a file in
 # assets/images/writing/), `image_alt` and `summary`. Use the article's own
 # dek as the summary where it has one.
