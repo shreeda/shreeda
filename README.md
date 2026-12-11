@@ -71,9 +71,9 @@ Credits for Hugo, the typefaces (Windsor, Univers, Fruances) and the designer.
 
 ![Writing page](docs/screenshots/writing.png)
 
-`/writing/` is one list of everything Shreeda has published, newest first, under a heading for each year. Each line shows the title, the outlet and the date. Its template is [`layouts/writing/list.html`](layouts/writing/list.html), and it uses the homepage's stylesheet, `assets/css/home.css`, so the type matches the homepage.
+`/writing/` is one list of Shreeda's published writing, newest first, under a heading for each year. Each line shows the title, the outlet and the date. Its template is [`layouts/writing/list.html`](layouts/writing/list.html), and it uses the homepage's stylesheet, `assets/css/home.css`, so the type matches the homepage.
 
-All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]` entry has a `name`, an optional `url` and a list of `[[outlets.pieces]]`. Each piece has a `name`, a `url` and a `date`. To add a new article, add a piece under its outlet, or add a new outlet. The order in the file doesn't matter: the page sorts by date.
+All of it comes from [`data/writing.toml`](data/writing.toml). Each `[[outlets]]` entry has a `name`, an optional `url` and a list of `[[outlets.pieces]]`. Each piece has a `name`, a `url` and a `date`. To add a new article, add a piece under its outlet, or add a new outlet. The order in the file doesn't matter: the page sorts by date. The list is editorial work only: customer stories for Mastra and her own Substack newsletters are left out on purpose.
 
 Write a date as `"Oct 2026"`, or as a year or a range of years (`"2024"`, `"2018–2024"`). It is shown as written. A year or a range is listed at the top of its last year.
 

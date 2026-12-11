@@ -1,4 +1,5 @@
-# Everything Shreeda has published, grouped by outlet.
+# Shreeda's published writing, grouped by outlet. Customer stories for Mastra
+# and her own Substack newsletters are left out on purpose.
 #
 # Each piece takes `name`, `url` and `date`: "Oct 2026", or a year or range of
 # years ("2024", "2018–2024"). The writing page (/writing/) sorts every piece
@@ -234,60 +235,6 @@ url = "https://mercury.com/blog/authors/shreeda-segan"
   date = "Jul 2022"
 
 [[outlets]]
-name = "Mastra"
-url = "https://mastra.ai/authors/shreeda-segan"
-
-  [[outlets.pieces]]
-  name = "How Sanity built a content agent for a CMS used by 1M+ users"
-  url = "https://mastra.ai/customers/sanity"
-  date = "Jan 2026"
-
-  [[outlets.pieces]]
-  name = "How Counsel Health is multiplying the world's clinical capacity"
-  url = "https://mastra.ai/customers/counsel-health"
-  date = "Dec 2025"
-
-  [[outlets.pieces]]
-  name = "How Replit's Agent 3 spins up thousands of Mastra agent sandboxes weekly"
-  url = "https://mastra.ai/customers/replit"
-  date = "Sep 2025"
-
-  [[outlets.pieces]]
-  name = "How SoftBank cut presentation creation from hours to 2 minutes"
-  url = "https://mastra.ai/customers/softbank"
-  date = "Aug 2025"
-
-  [[outlets.pieces]]
-  name = "How Orange Collective vibe-coded their own VC operating system"
-  url = "https://mastra.ai/customers/orange-collective-vc-operating-system"
-  date = "Aug 2025"
-
-  [[outlets.pieces]]
-  name = "How Kestral uses Mastra to turn company knowledge into action"
-  url = "https://mastra.ai/customers/kestral"
-  date = "Jul 2025"
-
-  [[outlets.pieces]]
-  name = "How Artifact is creating ‘Cursor for hardware’"
-  url = "https://mastra.ai/customers/artifact"
-  date = "Jul 2025"
-
-  [[outlets.pieces]]
-  name = "How StarSling is building Cursor for DevOps"
-  url = "https://mastra.ai/customers/starsling"
-  date = "Jul 2025"
-
-  [[outlets.pieces]]
-  name = "Why Vetnio powers their AI veterinary technician with Mastra"
-  url = "https://mastra.ai/customers/vetnio"
-  date = "Jun 2025"
-
-  [[outlets.pieces]]
-  name = "AI Agents Hour: Shreeda takeover (podcast, host)"
-  url = "https://mastra.ai/podcasts/shreeda-takeover-ai-news-and-three-guests"
-  date = "Jun 2025"
-
-[[outlets]]
 name = "Clay"
 url = "https://www.clay.com/blog"
 
@@ -341,21 +288,3 @@ url = "https://podcasters.spotify.com/pod/show/cognitivesurplus"
   name = "Interactive Fiction with Daniel Spitz"
   url = "https://podcasters.spotify.com/pod/show/cognitivesurplus/episodes/Ep-1-Interactive-Fiction-with-Daniel-Spitz-e4p9lj"
   date = "Jul 2019"
-
-[[outlets]]
-name = "My newsletters"
-
-  [[outlets.pieces]]
-  name = "Lines and Labors, weekly notes"
-  url = "https://linesandlabors.substack.com/archive"
-  date = "2024–2025"
-
-  [[outlets.pieces]]
-  name = "Offline, on building a dating site"
-  url = "https://meetmeoffline.substack.com/archive"
-  date = "2024"
-
-  [[outlets.pieces]]
-  name = "thesis building, essays and journal entries"
-  url = "https://shreeda.substack.com/archive"
-  date = "2018–2024"
