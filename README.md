@@ -36,7 +36,7 @@ The middle and right columns cover personal interests.
 | **Things I Love** | An epigraph, then the heading above Music | `layouts/_partials/home/interests.html` |
 | **Music** | Favorite albums, each with a one-line note | [`data/music.toml`](data/music.toml) (`blurb` + `[[artists]]`) |
 | **Powerlifting** | Training history, a lifetime PR table and a Henry Rollins quote | PRs and start date: [`data/lifting.toml`](data/lifting.toml). Text: `layouts/_partials/home/interests.html`. Photo: `assets/images/lifting.png` |
-| **Pottery** | A slideshow. It opens on the photo named in `first`, then shows the newest pieces first. Clicking the image shows the next piece | Add a photo to `assets/images/pottery/`, named by date (`2026-12-09.jpg`), and it appears. In [`data/pottery.toml`](data/pottery.toml), `first` picks the opening photo, and captions are optional. Use JPEG or PNG, not iPhone HEIC |
+| **Pottery** | A slideshow. It opens on the photo named in `first`, then shows the newest pieces first. Clicking the image shows the next piece. Photos are grey until the pointer is over them | Add a photo to `assets/images/pottery/`, named by date (`2026-12-09.jpg`), and it appears. In [`data/pottery.toml`](data/pottery.toml), `first` picks the opening photo, and captions are optional. Use JPEG or PNG, not iPhone HEIC |
 
 ### 3. Featured articles
 
@@ -44,13 +44,13 @@ The middle and right columns cover personal interests.
 
 Under a "Selected Works" heading, a carousel of the featured articles in [`data/writing.toml`](data/writing.toml) (see [Writing page](#writing-page)). Each card has an image, a title and a one-line summary. Three cards show at a time on a wide screen. The row scrolls sideways, and the arrows beside the heading move a screenful at a time and wrap around at either end. Images are cropped to the same portrait shape.
 
-The markup is `layouts/_partials/home/featured.html`, and the script for the arrows is `layouts/_partials/home/featured-script.html`.
+The markup is `layouts/_partials/home/featured.html`, and the script for the arrows is `layouts/_partials/home/featured-script.html`, which the bookshelf's arrows share.
 
 ### 4. Bookshelf
 
 ![Bookshelf](docs/screenshots/bookshelf.png)
 
-One row of book covers, titled "Books I've enjoyed", that scrolls sideways. A cover can link to a page about the book.
+One row of book covers, titled "Books I've enjoyed", that scrolls sideways, by hand or with the arrows under it. A cover can link to a page about the book.
 
 - Edit [`data/books.toml`](data/books.toml). It is one list, `[[books]]`, in shelf order, and each entry takes `img` and an optional `link`.
 - Put cover images in `assets/images/bookshelf/`. They're resized to the shelf height automatically.
