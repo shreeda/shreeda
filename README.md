@@ -55,12 +55,6 @@ One row of book covers, titled "Some books I like", that scrolls sideways, by ha
 - Edit [`data/books.toml`](data/books.toml). It is one list, `[[books]]`, in shelf order, and each entry takes `img` and an optional `link`.
 - Put cover images in `assets/images/bookshelf/`. They're resized to the shelf height automatically.
 
-### 5. Internet writing essay
-
-![Internet writing essay](docs/screenshots/middle.png)
-
-A short essay on "internet writers" that links to the Internet Writer Workflows post on Substack. It is written directly in `layouts/_partials/home/essay.html`.
-
 ### Footer
 
 Credits for Hugo, the typefaces (Windsor, Univers, Fruances) and the designer.

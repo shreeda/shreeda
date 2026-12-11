@@ -61,4 +61,4 @@ Run `bun install` once, then `bun run lint` before opening a PR. It needs `hugo`
 
 ## Screenshots
 
-The README embeds screenshots from `docs/screenshots/`. After a visual change, retake the affected ones from a local build: desktop at 1440×900 and mobile at 390×844 with 2× scale, as element crops of `#left`, `.big-picture`, `#holder` and `#middle`. Make sure every image has loaded before capturing.
+The README embeds screenshots from `docs/screenshots/`. After a visual change, retake the affected ones from a local build: desktop at 1440×900 and mobile at 390×844 with 2× scale, as element crops of `#left`, `.big-picture` and `#holder`. Make sure every image has loaded before capturing.

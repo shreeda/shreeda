@@ -132,7 +132,13 @@
       width: 100%;
       border: solid 1px #444;
       filter: grayscale(100%);
+      transition: 0.3s filter ease;
       box-sizing: border-box;
+    }
+
+    /* Every image is greyscale until the pointer is over it. */
+    img:hover {
+      filter: grayscale(0%);
     }
 
     a {
@@ -264,18 +270,6 @@
       flex-wrap: wrap;
     }
 
-    #middle,
-    #holder {
-      width: 100%;
-      margin: 20px 0px 20px 0px;
-    }
-
-    #middle>p {
-      width: calc(90%);
-      padding-left: 2.5%;
-      margin: 1.5em 0%;
-    }
-
     figcaption {
       margin-top: 5px;
       text-align: center;
@@ -299,6 +293,8 @@
 
     /* Featured articles: a row of cards that scrolls sideways, three in view. */
     #holder {
+      width: 100%;
+      margin: 20px 0px 20px 0px;
       display: flex;
       gap: 8%;
       overflow-x: auto;
@@ -384,18 +380,8 @@
       transition: 0.3s all ease;
     }
 
-    .book > a > img:hover{
-      filter: grayscale(0%);
-    }
-
-    /* Pottery photos show in colour while the pointer is over them. */
-    #pottery {
-      transition: 0.3s filter ease;
-    }
-
     #pottery:hover{
       cursor: pointer;
-      filter: grayscale(0%);
     }
 
     /* Under the shelf: arrows on the left, the recommendations line on the right. */
@@ -454,10 +440,6 @@
 
       .right-column, .left-column{
         margin: 1em 0rem;
-      }
-
-      #middle > p{
-        width: 95%;
       }
 
       main{
