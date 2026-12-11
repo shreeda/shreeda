@@ -52,6 +52,9 @@
     body>* {
       text-align: initial;
       font-family: "Univers", sans-serif;
+      /* Univers kerns the space before T, V, W and Y down to almost nothing
+         ("ofTown"), so its kerning is off. */
+      font-kerning: none;
     }
 
     p {

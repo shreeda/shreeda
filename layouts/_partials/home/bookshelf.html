@@ -1,6 +1,6 @@
     <div class=big-picture>
       <div style="margin-top: -30px; margin-bottom: 10px; padding: 0px 10px; background: #F6ECE1; width: fit-content">
-        <i> Books I've enjoyed </i> </div>
+        <i> Books I've liked </i> </div>
       <div class=shelf id=shelf>
         {{- range hugo.Data.books.books }}
         <div class=book><a href="{{ .link }}"> {{ partial "image.html" (dict "path" (printf "bookshelf/%s" .img) "alt" "A picture of one of my favourite books." "height" 160 "lazy" true) }} </a></div>
