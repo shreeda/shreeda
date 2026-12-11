@@ -6,7 +6,7 @@
 # years ("2024", "2018–2024"). The writing page (/writing/) sorts every piece
 # by that date, newest first, whatever order they are written in here.
 #
-# Add `featured = N` to put a piece in the Selected Works carousel on the
+# Add `featured = N` to put a piece in the "Things I've Written" carousel on the
 # homepage, in order N. A featured piece also needs `image` (a file in
 # assets/images/writing/), `image_alt` and `summary`. Use the article's own
 # dek as the summary where it has one.
@@ -112,7 +112,6 @@ url = "https://reason.com/people/shreeda-segan/"
   name = "G.T. School's Bet on Gifted Ed: Cash Rewards, 2 Hours of AI Tutoring, No Lectures"
   url = "https://reason.com/2026/06/24/g-t-schools-bet-on-gifted-ed-cash-rewards-2-hours-of-ai-tutoring-no-lectures/"
   date = "Jun 2026"
-  featured = 9
   image = "gt-school.jpg"
   image_alt = "Children writing at their desks, overlaid with charts and numbers."
   summary = "Pamela Hobart of G.T. School says a lot of schools are lying to parents."
@@ -125,7 +124,7 @@ url = "https://mercury.com/blog/authors/shreeda-segan"
   name = "Noor Siddiqui is reinventing reproduction"
   url = "https://mercury.com/blog/noor-siddiqui"
   date = "Aug 2024"
-  featured = 10
+  featured = 9
   image = "noor.jpg"
   image_alt = "Noor Siddiqui leaning against a wall."
   summary = "The Orchid founder envisions a world of healthier humans — even if it means changing how we procreate."
