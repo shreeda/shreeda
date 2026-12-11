@@ -52,6 +52,9 @@
     body>* {
       text-align: initial;
       font-family: "Univers", sans-serif;
+      /* Univers kerns the space before T, V, W and Y down to almost nothing
+         ("ofTown"), so its kerning is off. */
+      font-kerning: none;
     }
 
     p {
@@ -321,7 +324,7 @@
       margin: 0;
     }
 
-    #holder-buttons button {
+    .scroll-buttons button {
       font-family: "Windsor", serif;
       font-size: 18px;
       color: #444;
@@ -333,7 +336,7 @@
       cursor: pointer;
     }
 
-    #holder-buttons button:hover {
+    .scroll-buttons button:hover {
       color: #F6ECE1;
       background: #444;
     }
@@ -378,8 +381,32 @@
       filter: grayscale(0%);
     }
 
+    /* Pottery photos show in colour while the pointer is over them. */
+    #pottery {
+      transition: 0.3s filter ease;
+    }
+
     #pottery:hover{
       cursor: pointer;
+      filter: grayscale(0%);
+    }
+
+    /* Under the shelf: arrows on the left, the recommendations line on the right. */
+    #shelf-foot {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding-right: 20px;
+    }
+
+    .scroll-buttons {
+      white-space: nowrap;
+    }
+
+    #shelf-foot .scroll-buttons button:first-child {
+      margin-left: 0;
     }
 
 
